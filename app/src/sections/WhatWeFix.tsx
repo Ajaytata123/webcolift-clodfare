@@ -1,0 +1,98 @@
+import { Check } from 'lucide-react';
+import { useRef, useEffect } from 'react';
+
+const problems = [
+  {
+    title: 'Slow load time',
+    description:
+      'Every extra second costs you 7% of conversions. At 5 seconds, a third of visitors are already gone.',
+  },
+  {
+    title: 'Broken checkout flow',
+    description:
+      '68% of carts are abandoned — most from unclear buttons and mobile layout problems no one audited.',
+  },
+  {
+    title: 'No conversion signals',
+    description:
+      'Traffic without trust converts at under 1%. The right layout and CTAs push that to 3–5% on the same visitors.',
+  },
+];
+
+export default function WhatWeFix() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            video.play();
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.5 } // play when 50% visible
+    );
+
+    observer.observe(video);
+    return () => observer.unobserve(video);
+  }, []);
+
+  return (
+    <section
+      id="problems"
+      className="bg-[#F4F4F5] dark:bg-[#0C0C0B] py-[100px] lg:py-[120px]"
+    >
+      <div className="max-w-[1200px] mx-auto px-[6%]">
+        <h2 className="font-serif-display text-[42px] lg:text-[56px] font-normal leading-[1.05] tracking-[-1px] text-[#18181B] dark:text-[#FAFAFA] mb-16 reveal">
+          Three silent killers in every slow website.
+        </h2>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+          {/* Left - Transformation Video */}
+          <div className="reveal">
+            <video
+              ref={videoRef}
+              className="w-full h-auto rounded-2xl shadow-xl"
+              style={{ objectFit: 'cover' }}
+              preload="auto"
+              muted
+              playsInline
+              loop
+              poster="https://res.cloudinary.com/dvqdk3dqt/_applet_/video_service/elements/upload/V2ViQ29saWZ0X3ZpZGVvX2l2eHRkcQ==/poster?tx=c_limit,w_600&_s=vp"
+            >
+              <source
+                src="https://res.cloudinary.com/dvqdk3dqt/video/upload/f_auto:video,q_auto/WebColift_video_ivxtdq?_s=vp"
+                type="video/mp4"
+              />
+            </video>
+          </div>
+
+          {/* Right - Problem List */}
+          <div className="space-y-8">
+            {problems.map((problem, index) => (
+              <div key={index} className="flex gap-4 reveal" style={{ transitionDelay: `${index * 100}ms` }}>
+                <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[#F7C1AA] flex items-center justify-center mt-0.5">
+                  <Check className="w-3.5 h-3.5 text-[#18181B]" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-[#18181B] dark:text-[#FAFAFA] mb-2">
+                    {problem.title}
+                  </h3>
+                  <p className="text-[15px] leading-7 text-[#3F3F46] dark:text-[#A1A1AA]">
+                    {problem.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
