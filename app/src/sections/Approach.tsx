@@ -1,34 +1,35 @@
 import { useState, useEffect } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { cloudinaryImage, cloudinarySrcSet } from '../lib/cloudinary';
 
 const steps = [
   {
     number: '01',
     title: 'Client Onboarding',
     description:
-      'We start by listening. Your goals, your audience, your ideas. We don\'t impose a direction — we align with what you\'re building toward.',
-    image: 'https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto/v1781498139/Cilent_Onboarding_glp1xa.jpg',
+      "We start by listening. Your goals, your audience, your ideas. We don't impose a direction - we align with what you're building toward.",
+    image:
+      'https://res.cloudinary.com/dvqdk3dqt/image/upload/v1781498139/Cilent_Onboarding_glp1xa.jpg',
     accent: '#3B82F6',
-    darkAccent: '#60A5FA',
   },
   {
     number: '02',
     title: 'Development and Feedback',
     description:
       'We work in clear stages and share progress as we go. No black box. You see every change and every improvement before handover.',
-    image: 'https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto/v1781498139/Development_Feedback_palewy.jpg',
+    image:
+      'https://res.cloudinary.com/dvqdk3dqt/image/upload/v1781498139/Development_Feedback_palewy.jpg',
     accent: '#8B5CF6',
-    darkAccent: '#A78BFA',
   },
   {
     number: '03',
     title: 'Handover and Training',
     description:
       'You leave with a site you understand. We document everything, walk your team through it, and make sure nothing feels like a mystery.',
-    image: 'https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto/v1781498140/Handover_Training_ukhcai.jpg',
+    image:
+      'https://res.cloudinary.com/dvqdk3dqt/image/upload/v1781498140/Handover_Training_ukhcai.jpg',
     accent: '#10B981',
-    darkAccent: '#34D399',
   },
 ];
 
@@ -62,7 +63,6 @@ export default function Approach() {
           How we work with you.
         </h2>
 
-        {/* Desktop Grid */}
         <div className="hidden md:grid grid-cols-1 md:grid-cols-3 gap-6">
           {steps.map((step, index) => (
             <div
@@ -70,28 +70,25 @@ export default function Approach() {
               className="bg-white dark:bg-[#141412] rounded-2xl border border-[rgba(0,0,0,0.06)] dark:border-[rgba(255,255,255,0.06)] p-8 hover:border-[#F7C1AA] dark:hover:border-[#F7C1AA] transition-all duration-300 reveal overflow-hidden"
               style={{ transitionDelay: `${index * 100}ms` }}
             >
-              {/* Image Container */}
               <div className="mb-6 rounded-lg overflow-hidden h-48 w-full">
                 <img
-                  src={step.image}
+                  src={cloudinaryImage(step.image, 'c_limit,w_360,f_auto,q_auto:eco')}
                   alt={step.title}
                   width="640"
                   height="427"
                   loading="lazy"
                   decoding="async"
-                  srcSet={`${step.image.replace('w_640', 'w_320')} 320w, ${step.image} 640w, ${step.image.replace('w_640', 'w_960')} 960w`}
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  srcSet={cloudinarySrcSet(step.image, [240, 360, 480], 'c_limit,f_auto,q_auto:eco')}
+                  sizes="(max-width: 768px) 320px, 360px"
                   className="w-full h-full object-cover"
                 />
               </div>
 
-              {/* Accent Bar */}
               <div
                 className="h-1 w-12 mb-6 rounded-full"
                 style={{ backgroundColor: step.accent }}
-              ></div>
+              />
 
-              {/* Number */}
               <span
                 className="font-serif-display text-[48px] font-light leading-none block mb-3"
                 style={{
@@ -101,12 +98,10 @@ export default function Approach() {
                 {step.number}
               </span>
 
-              {/* Title */}
               <h3 className="text-lg font-semibold text-[#18181B] dark:text-[#FAFAFA] mb-3">
                 {step.title}
               </h3>
 
-              {/* Description */}
               <p className="text-[15px] leading-7 text-[#3F3F46] dark:text-[#A1A1AA]">
                 {step.description}
               </p>
@@ -114,7 +109,6 @@ export default function Approach() {
           ))}
         </div>
 
-        {/* Mobile Carousel */}
         <div className="md:hidden">
           <div className="overflow-hidden" ref={emblaRef}>
             <div className="flex gap-4">
@@ -123,28 +117,25 @@ export default function Approach() {
                   key={index}
                   className="flex-[0_0_80%] min-w-0 bg-white dark:bg-[#141412] rounded-2xl border border-[rgba(0,0,0,0.06)] dark:border-[rgba(255,255,255,0.06)] p-6 hover:border-[#F7C1AA] dark:hover:border-[#F7C1AA] transition-all duration-300 overflow-hidden"
                 >
-                  {/* Image Container */}
                   <div className="mb-5 rounded-lg overflow-hidden h-32 w-full">
                     <img
-                      src={step.image}
+                      src={cloudinaryImage(step.image, 'c_limit,w_360,f_auto,q_auto:eco')}
                       alt={step.title}
                       width="640"
                       height="427"
                       loading="lazy"
                       decoding="async"
-                      srcSet={`${step.image.replace('w_640', 'w_320')} 320w, ${step.image} 640w`}
-                      sizes="80vw"
+                      srcSet={cloudinarySrcSet(step.image, [240, 360, 480], 'c_limit,f_auto,q_auto:eco')}
+                      sizes="320px"
                       className="w-full h-full object-cover"
                     />
                   </div>
 
-                  {/* Accent Bar */}
                   <div
                     className="h-1 w-8 mb-4 rounded-full"
                     style={{ backgroundColor: step.accent }}
-                  ></div>
+                  />
 
-                  {/* Number */}
                   <span
                     className="font-serif-display text-[32px] font-light leading-none block mb-2"
                     style={{
@@ -154,12 +145,10 @@ export default function Approach() {
                     {step.number}
                   </span>
 
-                  {/* Title */}
                   <h3 className="text-base font-semibold text-[#18181B] dark:text-[#FAFAFA] mb-2">
                     {step.title}
                   </h3>
 
-                  {/* Description */}
                   <p className="text-sm leading-6 text-[#3F3F46] dark:text-[#A1A1AA] line-clamp-3">
                     {step.description}
                   </p>
@@ -168,7 +157,6 @@ export default function Approach() {
             </div>
           </div>
 
-          {/* Navigation */}
           <div className="flex items-center justify-between mt-6">
             <button
               onClick={scrollPrev}

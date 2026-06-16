@@ -1,23 +1,28 @@
-import { useState, useEffect } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Navigation from '../sections/Navigation';
 import Hero from '../sections/Hero';
 import TrustBanner from '../sections/TrustBanner';
-import WhatWeFix from '../sections/WhatWeFix';
-import RecentWork from '../sections/RecentWork';
-import Approach from '../sections/Approach';
-import Testimonials from '../sections/Testimonials';
-import Pricing from '../sections/Pricing';
-import BookingForm from '../sections/BookingForm';
-import FAQ from '../sections/FAQ';
-import Footer from '../sections/Footer';
-import FloatingBooking from '../components/FloatingBooking';
-import CookieBanner from '../components/CookieBanner';
+import DeferredMount from '../components/DeferredMount';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { getPageMeta } from '../config/seoConfig';
 import { SeoHead } from '../hooks/useSeo';
 import { organizationSchema, localBusinessSchema } from '../hooks/useJsonLd';
-import { useRef } from 'react';
+
+const RecentWork = lazy(() => import('../sections/RecentWork'));
+const WhatWeFix = lazy(() => import('../sections/WhatWeFix'));
+const Approach = lazy(() => import('../sections/Approach'));
+const Testimonials = lazy(() => import('../sections/Testimonials'));
+const Pricing = lazy(() => import('../sections/Pricing'));
+const BookingForm = lazy(() => import('../sections/BookingForm'));
+const FAQ = lazy(() => import('../sections/FAQ'));
+const Footer = lazy(() => import('../sections/Footer'));
+const FloatingBooking = lazy(() => import('../components/FloatingBooking'));
+const CookieBanner = lazy(() => import('../components/CookieBanner'));
+
+const SectionFallback = ({ className = 'h-64' }: { className?: string }) => (
+  <div className={className} aria-hidden="true" />
+);
 
 export default function Home() {
   const [isDark, setIsDark] = useState(false);
@@ -67,17 +72,57 @@ export default function Home() {
       <Navigation isDark={isDark} toggleTheme={toggleTheme} />
       <Hero />
       <TrustBanner />
-      <WhatWeFix />
-      <RecentWork />
-      <Approach />
-      <Testimonials />
-      <Pricing />
-      <BookingForm />
-      <FAQ />
+      <DeferredMount fallback={<SectionFallback className="h-[720px]" />} rootMargin="800px 0px">
+        <Suspense fallback={<SectionFallback className="h-[720px]" />}>
+          <WhatWeFix />
+        </Suspense>
+      </DeferredMount>
+      <DeferredMount fallback={<SectionFallback className="h-[520px]" />}>
+        <Suspense fallback={<SectionFallback className="h-[520px]" />}>
+          <RecentWork />
+        </Suspense>
+      </DeferredMount>
+      <DeferredMount fallback={<SectionFallback className="h-[520px]" />}>
+        <Suspense fallback={<SectionFallback className="h-[520px]" />}>
+          <Approach />
+        </Suspense>
+      </DeferredMount>
+      <DeferredMount fallback={<SectionFallback className="h-[420px]" />}>
+        <Suspense fallback={<SectionFallback className="h-[420px]" />}>
+          <Testimonials />
+        </Suspense>
+      </DeferredMount>
+      <DeferredMount fallback={<SectionFallback className="h-[560px]" />}>
+        <Suspense fallback={<SectionFallback className="h-[560px]" />}>
+          <Pricing />
+        </Suspense>
+      </DeferredMount>
+      <DeferredMount fallback={<SectionFallback className="h-[640px]" />}>
+        <Suspense fallback={<SectionFallback className="h-[640px]" />}>
+          <BookingForm />
+        </Suspense>
+      </DeferredMount>
+      <DeferredMount fallback={<SectionFallback className="h-[600px]" />}>
+        <Suspense fallback={<SectionFallback className="h-[600px]" />}>
+          <FAQ />
+        </Suspense>
+      </DeferredMount>
       <div ref={cookieTriggerRef} className="h-1" aria-hidden="true" />
-      <Footer />
-      <CookieBanner triggerRef={cookieTriggerRef} autoDismissMs={12000} />
-      <FloatingBooking />
+      <DeferredMount fallback={<SectionFallback className="h-48" />}>
+        <Suspense fallback={<SectionFallback className="h-48" />}>
+          <Footer />
+        </Suspense>
+      </DeferredMount>
+      <DeferredMount fallback={null} rootMargin="1200px 0px">
+        <Suspense fallback={null}>
+          <CookieBanner triggerRef={cookieTriggerRef} autoDismissMs={12000} />
+        </Suspense>
+      </DeferredMount>
+      <DeferredMount fallback={null} rootMargin="1600px 0px">
+        <Suspense fallback={null}>
+          <FloatingBooking />
+        </Suspense>
+      </DeferredMount>
     </div>
   );
 }

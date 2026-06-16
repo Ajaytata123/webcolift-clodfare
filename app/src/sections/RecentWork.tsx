@@ -2,6 +2,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import useEmblaCarousel from 'embla-carousel-react';
+import { cloudinaryImage, cloudinarySrcSet } from '../lib/cloudinary';
 
 const projects = [
   {
@@ -10,7 +11,7 @@ const projects = [
     scoreBefore: 60,
     scoreAfter: 99,
     note: 'Complete overhaul of their agency site with sub-2s load times, custom animations, and a modern design system that reflects their technical expertise.',
-    image: 'https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto/v1781498140/CDS_.._f6sumx.png',
+    image: 'https://res.cloudinary.com/dvqdk3dqt/image/upload/v1781498140/CDS_.._f6sumx.png',
     caseStudyLink: '/case-study/cds-digital',
   },
   {
@@ -19,7 +20,7 @@ const projects = [
     scoreBefore: 52,
     scoreAfter: 99,
     note: 'Healthcare platform rebuilt for mobile-first patient engagement. Accessibility-compliant with WCAG AA standards and HIPAA-informed data handling.',
-    image: 'https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto/v1781498140/Panakeia.web_vhgy2f.png',
+    image: 'https://res.cloudinary.com/dvqdk3dqt/image/upload/v1781498140/Panakeia.web_vhgy2f.png',
     caseStudyLink: '/case-study/panakeia',
   },
   {
@@ -28,7 +29,7 @@ const projects = [
     scoreBefore: 45,
     scoreAfter: 95,
     note: 'Built from scratch with local SEO targeting surrounding villages. Clean, rustic design that builds trust with farm visitors and wholesale buyers.',
-    image: 'https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto/v1781498139/Rajjana_web_i2oaft.png',
+    image: 'https://res.cloudinary.com/dvqdk3dqt/image/upload/v1781498139/Rajjana_web_i2oaft.png',
     caseStudyLink: '/case-study/rajanna-agri',
   },
   {
@@ -37,7 +38,7 @@ const projects = [
     scoreBefore: 55,
     scoreAfter: 97,
     note: 'Conversion rate optimization for a rental platform. Streamlined listing flows and search UX that increased inquiry submissions by 40%.',
-    image: 'https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto/v1781498137/homelyrentt_ne5ptd.png',
+    image: 'https://res.cloudinary.com/dvqdk3dqt/image/upload/v1781498137/homelyrentt_ne5ptd.png',
     caseStudyLink: '/case-study/homelyrent',
   },
 ];
@@ -87,14 +88,14 @@ export default function RecentWork() {
               {project.image ? (
                 <div className="relative w-full h-[180px] rounded-xl overflow-hidden mb-5 bg-[#F4F4F5] dark:bg-[#0C0C0B]">
                   <img
-                    src={project.image}
+                    src={cloudinaryImage(project.image, 'c_limit,w_480,f_auto,q_auto:eco')}
                     alt={project.name}
                     className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
                     width="640"
                     height="360"
                     loading="lazy"
                     decoding="async"
-                    srcSet={`${project.image.replace('w_640', 'w_320')} 320w, ${project.image} 640w, ${project.image.replace('w_640', 'w_960')} 960w`}
+                    srcSet={cloudinarySrcSet(project.image, [320, 480, 640, 960], 'c_limit,f_auto,q_auto:eco')}
                     sizes="(max-width: 640px) 100vw, 640px"
                   />
                 </div>
@@ -144,14 +145,14 @@ export default function RecentWork() {
                   {project.image ? (
                     <div className="relative w-full h-[140px] rounded-xl overflow-hidden mb-4 bg-[#F4F4F5] dark:bg-[#0C0C0B]">
                       <img
-                        src={project.image}
+                        src={cloudinaryImage(project.image, 'c_limit,w_480,f_auto,q_auto:eco')}
                         alt={project.name}
                         className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
                         width="640"
                         height="360"
                         loading="lazy"
                         decoding="async"
-                        srcSet={`${project.image.replace('w_640', 'w_320')} 320w, ${project.image} 640w`}
+                        srcSet={cloudinarySrcSet(project.image, [320, 480, 640], 'c_limit,f_auto,q_auto:eco')}
                         sizes="90vw"
                       />
                     </div>

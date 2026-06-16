@@ -1,4 +1,7 @@
 import { Link } from 'react-router-dom';
+import { BRAND_LOGO, cloudinaryImage, cloudinarySrcSet } from '../lib/cloudinary';
+const logoSrc = cloudinaryImage(BRAND_LOGO, 'c_fit,w_48,f_auto,q_auto:eco');
+const logoSrcSet = cloudinarySrcSet(BRAND_LOGO, [24, 48, 72, 96], 'c_fit,f_auto,q_auto:eco');
 
 export default function Footer() {
   const scrollToSection = (id: string) => {
@@ -13,11 +16,15 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2 mb-4">
               <img
-                src="/images/Logo-webcolift.png"
-                alt="webColift"
-                className="h-6 w-auto"
+                src={logoSrc}
+                srcSet={logoSrcSet}
+                sizes="24px"
+                alt="WebColift logo"
+                className="h-6 w-6 object-contain flex-shrink-0 opacity-95"
                 width="24"
                 height="24"
+                loading="lazy"
+                decoding="async"
               />
               <span className="text-lg font-bold text-[#FAFAFA]">
                 <span className="font-black">W</span>eb
@@ -115,9 +122,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 border-t border-[rgba(255,255,255,0.08)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="text-xs text-[#A1A1AA]">
-            © 2026 webColift. Built for performance.
-          </p>
+          <p className="text-xs text-[#A1A1AA]">&copy; 2026 webColift. Built for performance.</p>
           <div className="flex items-center gap-4 text-xs text-[#A1A1AA]">
             <Link to="/privacy-policy" className="hover:text-[#FAFAFA] transition-colors">
               Privacy Policy

@@ -1,11 +1,15 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X, Sun, Moon, ChevronRight } from 'lucide-react';
+import { BRAND_LOGO, cloudinaryImage, cloudinarySrcSet } from '../lib/cloudinary';
 
 interface NavigationProps {
   isDark: boolean;
   toggleTheme: () => void;
 }
+
+const logoSrc = cloudinaryImage(BRAND_LOGO, 'c_fit,w_48,f_auto,q_auto:eco');
+const logoSrcSet = cloudinarySrcSet(BRAND_LOGO, [24, 48, 72, 96], 'c_fit,f_auto,q_auto:eco');
 
 const servicesMenu = {
   col1: {
@@ -75,13 +79,16 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
             to="/"
             className="flex items-center gap-2 hover:opacity-80 transition-opacity py-2 focus:outline-2 focus:outline-offset-2 focus:outline-[#2563EB] rounded"
           >
-            {/* Logo Image */}
-            <img 
-              src="/images/Logo-webcolift.png" 
-              alt="WebColift logo" 
-              className="h-6 w-6 object-contain flex-shrink-0"
+            <img
+              src={logoSrc}
+              srcSet={logoSrcSet}
+              sizes="24px"
+              alt="WebColift logo"
+              className="h-6 w-6 object-contain flex-shrink-0 opacity-95"
               width="24"
               height="24"
+              loading="eager"
+              decoding="async"
             />
             
             {/* Logo Text */}

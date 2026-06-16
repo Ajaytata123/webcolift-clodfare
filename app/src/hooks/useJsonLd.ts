@@ -1,3 +1,5 @@
+import { BRAND_LOGO } from '../lib/cloudinary';
+
 export interface OrganizationSchema {
   '@context': string;
   '@type': string;
@@ -82,7 +84,7 @@ export const organizationSchema: OrganizationSchema = {
   '@type': 'Organization',
   name: 'webColift',
   url: PRODUCTION_DOMAIN,
-  logo: `${PRODUCTION_DOMAIN}/images/Logo-webcolift.png`,
+  logo: BRAND_LOGO,
   description: 'Website Performance & CRO Agency. We audit your website, find exactly where visitors drop off, and implement the fixes.',
   sameAs: [
     'https://www.linkedin.com/company/webcolift',
@@ -120,7 +122,7 @@ export const localBusinessSchema: LocalBusinessSchema = {
     latitude: 17.3850,
     longitude: 78.4867,
   },
-  image: `${PRODUCTION_DOMAIN}/images/Logo-webcolift.png`,
+  image: BRAND_LOGO,
   description: 'Website Performance & CRO Agency specializing in Lighthouse optimization and conversion rate optimization.',
 };
 
@@ -158,7 +160,7 @@ export const createArticleSchema = (
     name: 'webColift',
     logo: {
       '@type': 'ImageObject',
-      url: `${PRODUCTION_DOMAIN}/images/Logo-webcolift.png`,
+      url: BRAND_LOGO,
     },
   },
 });

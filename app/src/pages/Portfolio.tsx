@@ -8,6 +8,7 @@ import BookingForm from '../sections/BookingForm';
 import { SeoHead } from '../hooks/useSeo';
 import { getPageMeta } from '../config/seoConfig';
 import { createWebPageSchema } from '../hooks/useJsonLd';
+import { cloudinaryImage, cloudinarySrcSet } from '../lib/cloudinary';
 
 const caseStudies = [
   {
@@ -103,13 +104,15 @@ export default function Portfolio() {
                 <div className={`relative w-full h-[240px] overflow-hidden bg-gradient-to-br ${study.color} bg-opacity-5`}>
                   {study.image ? (
                     <img
-                      src={study.image}
+                      src={cloudinaryImage(study.image, 'c_limit,w_640,f_auto,q_auto:eco')}
                       alt={`${study.name} - ${study.category} case study`}
                       className="w-full h-full object-cover object-top group-hover:scale-[1.05] transition-transform duration-500"
                       width="640"
                       height="360"
                       loading="lazy"
                       decoding="async"
+                      srcSet={cloudinarySrcSet(study.image, [400, 640, 900], 'c_limit,f_auto,q_auto:eco')}
+                      sizes="(max-width: 640px) 100vw, 640px"
                     />
                   ) : (
                     <div className={`w-full h-full flex items-center justify-center ${study.accentBg}`}>
