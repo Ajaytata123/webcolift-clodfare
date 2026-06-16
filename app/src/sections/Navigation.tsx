@@ -178,9 +178,9 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
                     {/* CTA Card */}
                     <div className="bg-[#FAFAFA] rounded-xl p-5 flex flex-col justify-between">
                       <div>
-                        <h4 className="text-base font-semibold text-[#18181B] mb-2">
+                        <div className="text-base font-semibold text-[#18181B] mb-2">
                           All Services
-                        </h4>
+                        </div>
                         <p className="text-sm text-[#A1A1AA] mb-4">
                           View complete service offerings and pricing.
                         </p>

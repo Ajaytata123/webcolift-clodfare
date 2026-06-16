@@ -31,9 +31,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-[11px] font-semibold text-[#A1A1AA] tracking-[0.08em] uppercase mb-4">
+            <h3 className="text-[11px] font-semibold text-[#A1A1AA] tracking-[0.08em] uppercase mb-4">
               Services
-            </h4>
+            </h3>
             <ul className="space-y-2.5">
               {['Performance Audit', 'Speed Optimization', 'CRO & Analytics', 'Web Design', 'SEO Fixes', 'CMS Integration'].map(
                 (item) => (
@@ -48,9 +48,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-[11px] font-semibold text-[#A1A1AA] tracking-[0.08em] uppercase mb-4">
+            <h3 className="text-[11px] font-semibold text-[#A1A1AA] tracking-[0.08em] uppercase mb-4">
               Navigation
-            </h4>
+            </h3>
             <ul className="space-y-2.5">
               {[
                 { label: 'Home', id: '' },
@@ -74,9 +74,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-[11px] font-semibold text-[#A1A1AA] tracking-[0.08em] uppercase mb-4">
+            <h3 className="text-[11px] font-semibold text-[#A1A1AA] tracking-[0.08em] uppercase mb-4">
               Contact
-            </h4>
+            </h3>
             <ul className="space-y-3">
               <li>
                 <a
@@ -116,7 +116,7 @@ export default function Footer() {
 
         <div className="pt-8 border-t border-[rgba(255,255,255,0.08)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <p className="text-xs text-[#A1A1AA]">
-            (c) 2026 webColift. Built for performance.
+            © 2026 webColift. Built for performance.
           </p>
           <div className="flex items-center gap-4 text-xs text-[#A1A1AA]">
             <Link to="/privacy-policy" className="hover:text-[#FAFAFA] transition-colors">
