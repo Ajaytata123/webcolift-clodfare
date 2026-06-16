@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
 import { Menu, X, Sun, Moon, ChevronRight } from 'lucide-react';
 
 interface NavigationProps {
@@ -57,18 +57,12 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
 
-  const scrollToSection = (id: string) => {
-    setMenuOpen(false);
-    setMegaOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <>
       <nav
+        role="navigation"
+        aria-label="Main navigation"
         className={`fixed top-0 left-0 right-0 z-50 h-16 flex items-center transition-all duration-300 ${
           scrolled
             ? 'bg-white/80 dark:bg-[#0C0C0B]/80 backdrop-blur-xl border-b border-[rgba(26,26,24,0.08)] dark:border-[rgba(237,236,232,0.08)]'
@@ -79,13 +73,15 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
           {/* Logo */}
           <Link
             to="/"
-            className="flex items-center gap-2 hover:opacity-80 transition-opacity py-2"
+            className="flex items-center gap-2 hover:opacity-80 transition-opacity py-2 focus:outline-2 focus:outline-offset-2 focus:outline-[#2563EB] rounded"
           >
             {/* Logo Image */}
             <img 
               src="/images/Logo-webcolift.png" 
               alt="WebColift logo" 
-              className="h-6 w-6 object-contain flex-shrink-0" 
+              className="h-6 w-6 object-contain flex-shrink-0"
+              width="24"
+              height="24"
             />
             
             {/* Logo Text */}
@@ -100,7 +96,7 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
           <div className="hidden md:flex items-center gap-8 h-16">
             <Link
               to="/#home"
-              className="text-sm font-medium text-[#3F3F46] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-white transition-colors"
+              className="text-sm font-medium text-[#3F3F46] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-white transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-[#2563EB] rounded px-2 py-1"
             >
               Home
             </Link>
@@ -111,15 +107,19 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
               onMouseEnter={() => setMegaOpen(true)}
               onMouseLeave={() => setMegaOpen(false)}
             >
-              <button 
+              <button
                 onClick={() => window.location.pathname !== '/services' && (window.location.href = '/services')}
-                className="text-sm font-medium text-[#3F3F46] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-white transition-colors flex items-center gap-1"
+                aria-label="Services menu"
+                aria-expanded={megaOpen}
+                className="text-sm font-medium text-[#3F3F46] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-white transition-colors flex items-center gap-1 focus:outline-2 focus:outline-offset-2 focus:outline-[#2563EB] rounded px-2 py-1"
               >
                 Services
               </button>
 
               {/* Mega Menu Dropdown */}
               <div
+                role="menu"
+                aria-label="Services submenu"
                 className={`absolute top-full left-1/2 -translate-x-1/2 pt-3 transition-all duration-200 z-50 ${
                   megaOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-2 pointer-events-none'
                 }`}
@@ -137,7 +137,7 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
                             <span className="text-sm font-medium text-[#FAFAFA] hover:text-[#F7C1AA] transition-colors cursor-pointer block">
                               {item.label}
                             </span>
-                            <span className="text-xs text-[#71717A]">{item.desc}</span>
+                            <span className="text-xs text-[#A1A1AA]">{item.desc}</span>
                           </li>
                         ))}
                       </ul>
@@ -154,7 +154,7 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
                             <span className="text-sm font-medium text-[#FAFAFA] hover:text-[#F7C1AA] transition-colors cursor-pointer block">
                               {item.label}
                             </span>
-                            <span className="text-xs text-[#71717A]">{item.desc}</span>
+                            <span className="text-xs text-[#A1A1AA]">{item.desc}</span>
                           </li>
                         ))}
                       </ul>
@@ -171,7 +171,7 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
                             <span className="text-sm font-medium text-[#FAFAFA] hover:text-[#F7C1AA] transition-colors cursor-pointer block">
                               {item.label}
                             </span>
-                            <span className="text-xs text-[#71717A]">{item.desc}</span>
+                            <span className="text-xs text-[#A1A1AA]">{item.desc}</span>
                           </li>
                         ))}
                       </ul>
@@ -183,7 +183,7 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
                         <h4 className="text-base font-semibold text-[#18181B] mb-2">
                           All Services
                         </h4>
-                        <p className="text-sm text-[#71717A] mb-4">
+                        <p className="text-sm text-[#A1A1AA] mb-4">
                           View complete service offerings and pricing.
                         </p>
                       </div>
@@ -206,6 +206,12 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
               Portfolio
             </Link>
             <Link
+              to="/#pricing"
+              className="text-sm font-medium text-[#3F3F46] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-white transition-colors"
+            >
+              Pricing
+            </Link>
+            <Link
               to="/about"
               className="text-sm font-medium text-[#3F3F46] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-white transition-colors"
             >
@@ -223,7 +229,7 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-full hover:bg-[rgba(0,0,0,0.05)] dark:hover:bg-[rgba(255,255,255,0.05)] transition-colors"
+              className="p-2 rounded-full hover:bg-[rgba(0,0,0,0.05)] dark:hover:bg-[rgba(255,255,255,0.05)] transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-[#2563EB]"
               aria-label="Toggle theme"
             >
               {isDark ? (
@@ -238,7 +244,7 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
           <div className="flex md:hidden items-center gap-3">
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-full hover:bg-[rgba(0,0,0,0.05)] dark:hover:bg-[rgba(255,255,255,0.05)] transition-colors"
+              className="p-2 rounded-full hover:bg-[rgba(0,0,0,0.05)] dark:hover:bg-[rgba(255,255,255,0.05)] transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-[#2563EB]"
               aria-label="Toggle theme"
             >
               {isDark ? (
@@ -249,8 +255,9 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
             </button>
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className="p-2"
-              aria-label="Toggle menu"
+              className="p-2 focus:outline-2 focus:outline-offset-2 focus:outline-[#2563EB]"
+              aria-label="Toggle navigation menu"
+              aria-expanded={menuOpen}
             >
               {menuOpen ? (
                 <X className="w-6 h-6 text-[#18181B] dark:text-[#FAFAFA]" />
@@ -264,6 +271,8 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
 
       {/* Mobile Drawer */}
       <div
+        role="navigation"
+        aria-label="Mobile navigation menu"
         className={`fixed inset-0 z-40 bg-white dark:bg-[#0C0C0B] transition-transform duration-300 md:hidden ${
           menuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
@@ -303,13 +312,6 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
             onClick={() => setMenuOpen(false)}
           >
             Pricing
-          </Link>
-          <Link
-            to="/#booking"
-            className="text-lg font-medium text-[#18181B] dark:text-[#FAFAFA] text-left"
-            onClick={() => setMenuOpen(false)}
-          >
-            Contact
           </Link>
           <Link
             to="/#booking"

@@ -75,8 +75,12 @@ export default function Approach() {
                 <img
                   src={step.image}
                   alt={step.title}
+                  width="640"
+                  height="427"
                   loading="lazy"
                   decoding="async"
+                  srcSet={`${step.image.replace('w_640', 'w_320')} 320w, ${step.image} 640w, ${step.image.replace('w_640', 'w_960')} 960w`}
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -124,8 +128,12 @@ export default function Approach() {
                     <img
                       src={step.image}
                       alt={step.title}
+                      width="640"
+                      height="427"
                       loading="lazy"
                       decoding="async"
+                      srcSet={`${step.image.replace('w_640', 'w_320')} 320w, ${step.image} 640w`}
+                      sizes="80vw"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -165,9 +173,10 @@ export default function Approach() {
             <button
               onClick={scrollPrev}
               disabled={!canScrollPrev}
+              aria-label="Previous step"
               className="flex items-center justify-center w-10 h-10 rounded-full border border-[#E4E4E7] dark:border-[#27272A] hover:bg-[#FFF3F0] dark:hover:bg-[#27272A] disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
-              <ChevronLeft className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" />
+              <ChevronLeft className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" aria-hidden="true" />
             </button>
             <div className="flex gap-1">
               {steps.map((_, index) => (
@@ -180,9 +189,10 @@ export default function Approach() {
             <button
               onClick={scrollNext}
               disabled={!canScrollNext}
+              aria-label="Next step"
               className="flex items-center justify-center w-10 h-10 rounded-full border border-[#E4E4E7] dark:border-[#27272A] hover:bg-[#FFF3F0] dark:hover:bg-[#27272A] disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
-              <ChevronRight className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" />
+              <ChevronRight className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" aria-hidden="true" />
             </button>
           </div>
         </div>

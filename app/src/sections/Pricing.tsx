@@ -1,14 +1,15 @@
 import { Check } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const plans = [
   {
     name: 'Starter',
     price: '$299',
-    goal: 'Lift your PageSpeed score from 60 → 90+',
+    goal: 'Lift your PageSpeed score from 60 -> 90+',
     features: [
       'Free Audit',
       'Core Web Vitals Optimization (LCP, CLS, INP)',
-      'Image Optimization — compress, resize, WebP conversion',
+      'Image Optimization - compress, resize, WebP conversion',
       'Render-blocking and cache fixes',
       'Font loading optimization',
       'Accessibility and SEO structure improvements',
@@ -29,7 +30,7 @@ const plans = [
       'SEO and accessibility enhancements',
       'Heatmap and behavior analysis via Microsoft Clarity',
       'Up to 3 new pages designed for conversion',
-      'Analytics setup — GA4 + Clarity configured',
+      'Analytics setup - GA4 + Clarity configured',
       'Before/After PageSpeed report',
     ],
     cta: 'Get Started',
@@ -40,12 +41,12 @@ const plans = [
     price: '$999+',
     goal: 'A brand new custom site built from scratch.',
     features: [
-      'Custom website design — built from scratch',
-      'CMS integration — Sanity, Strapi, Contentful, or Headless WordPress',
+      'Custom website design - built from scratch',
+      'CMS integration - Sanity, Strapi, Contentful, or Headless WordPress',
       'Full Core Web Vitals performance optimization',
       'SEO and accessibility setup',
       'Analytics and heatmap installation',
-      'Responsive layouts — mobile, tablet, desktop',
+      'Responsive layouts - mobile, tablet, desktop',
       'Training and documentation',
     ],
     cta: 'Book a Call',
@@ -77,7 +78,6 @@ export default function Pricing() {
               }`}
               style={{ transitionDelay: `${index * 100}ms` }}
             >
-              {/* Most Popular badge */}
               {plan.highlighted && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                   <span className="bg-[#F7C1AA] text-[#18181B] text-[11px] font-bold px-4 py-1 rounded-full tracking-wide uppercase">
@@ -95,7 +95,7 @@ export default function Pricing() {
                     {plan.price}
                   </span>
                   {plan.price !== '$999+' && (
-                    <span className="text-sm text-[#71717A]">/project</span>
+                    <span className="text-sm text-[#52525B] dark:text-[#A1A1AA]">/project</span>
                   )}
                 </div>
                 <p className="text-sm font-semibold text-[#3F3F46] dark:text-[#A1A1AA]">{plan.goal}</p>
@@ -120,15 +120,16 @@ export default function Pricing() {
                 })}
               </ul>
 
-              <button
-                className={`w-full py-3 rounded-xl text-sm font-semibold transition-all duration-300 hover:scale-[1.02] ${
+              <Link
+                to="/#booking"
+                className={`inline-flex items-center justify-center w-full py-3 rounded-xl text-sm font-semibold transition-all duration-300 hover:scale-[1.02] ${
                   plan.highlighted
                     ? 'bg-[#18181B] dark:bg-[#FAFAFA] text-[#FAFAFA] dark:text-[#18181B]'
                     : 'border-2 border-[#18181B] dark:border-[#FAFAFA] text-[#18181B] dark:text-[#FAFAFA] hover:bg-[#18181B] hover:text-[#FAFAFA] dark:hover:bg-[#FAFAFA] dark:hover:text-[#18181B]'
                 }`}
               >
-                {plan.cta} →
-              </button>
+                {plan.cta} &gt;
+              </Link>
             </div>
           ))}
         </div>

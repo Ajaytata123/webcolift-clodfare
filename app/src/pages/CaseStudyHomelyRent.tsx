@@ -1,11 +1,26 @@
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { ArrowLeft } from 'lucide-react';
 import PageLayout from '../components/PageLayout';
 import BookingForm from '../sections/BookingForm';
+import { SeoHead } from '../hooks/useSeo';
+import { getPageMeta } from '../config/seoConfig';
+import { createArticleSchema } from '../hooks/useJsonLd';
 
 export default function HomelyRentCaseStudy() {
   return (
     <PageLayout>
+      <SeoHead meta={getPageMeta('case-study-homelyrent')} />
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify(createArticleSchema(
+            'HomelyRent Case Study — Conversion Optimization',
+            'Rental platform conversion optimization: +40% inquiry lift, 75% abandonment reduction.',
+            'https://webcolift.com/images/Logo-webcolift.png',
+            'https://webcolift.com/case-study/homelyrent'
+          ))}
+        </script>
+      </Helmet>
       <main className="bg-white dark:bg-[#141412] min-h-screen">
       {/* Header */}
       <header className="bg-gradient-to-br from-[#3B82F6]/10 to-[#93C5FD]/10 dark:from-[#3B82F6]/5 dark:to-[#93C5FD]/5 pt-32 pb-16 md:pb-24">
@@ -50,8 +65,14 @@ export default function HomelyRentCaseStudy() {
         <div className="mb-16 rounded-2xl overflow-hidden border border-[rgba(0,0,0,0.06)] dark:border-[rgba(255,255,255,0.06)]">
           <img
             src="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto/v1781498137/homelyrentt_ne5ptd.png"
-            alt="HomelyRent.in"
+            alt="HomelyRent.in rental platform conversion optimization and performance"
             className="w-full h-auto object-cover"
+            width="900"
+            height="506"
+            loading="lazy"
+            decoding="async"
+            srcSet="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_400,f_auto,q_auto/v1781498137/homelyrentt_ne5ptd.png 400w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto/v1781498137/homelyrentt_ne5ptd.png 640w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_900,f_auto,q_auto/v1781498137/homelyrentt_ne5ptd.png 900w"
+            sizes="(max-width: 640px) 100vw, (max-width: 900px) 640px, 900px"
           />
         </div>
 

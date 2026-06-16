@@ -67,6 +67,9 @@ export default function FAQ() {
             >
               <button
                 onClick={() => toggle(index)}
+                type="button"
+                aria-expanded={openIndex === index}
+                aria-controls={`faq-panel-${index}`}
                 className="w-full flex items-center justify-between py-5 text-left group"
               >
                 <span className="text-[17px] font-medium text-[#18181B] dark:text-[#FAFAFA] pr-4">
@@ -81,6 +84,7 @@ export default function FAQ() {
                 </span>
               </button>
               <div
+                id={`faq-panel-${index}`}
                 className={`overflow-hidden transition-all duration-300 ease-in-out ${
                   openIndex === index ? 'max-h-[400px] opacity-100 pb-5' : 'max-h-0 opacity-0'
                 }`}

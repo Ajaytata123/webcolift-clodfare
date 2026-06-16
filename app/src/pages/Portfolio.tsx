@@ -1,9 +1,13 @@
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { ArrowUpRight } from 'lucide-react';
 import PageLayout from '../components/PageLayout';
 import Approach from '../sections/Approach';
 import Pricing from '../sections/Pricing';
 import BookingForm from '../sections/BookingForm';
+import { SeoHead } from '../hooks/useSeo';
+import { getPageMeta } from '../config/seoConfig';
+import { createWebPageSchema } from '../hooks/useJsonLd';
 
 const caseStudies = [
   {
@@ -63,6 +67,16 @@ const caseStudies = [
 export default function Portfolio() {
   return (
     <PageLayout>
+      <SeoHead meta={getPageMeta('portfolio')} />
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify(createWebPageSchema(
+            'Portfolio — Case Studies & Web Performance Results | webColift',
+            'See how we helped agencies, healthcare platforms, farms, and rental companies improve performance, conversions, and revenue.',
+            'https://webcolift.com/portfolio'
+          ))}
+        </script>
+      </Helmet>
       <main className="bg-white dark:bg-[#141412] min-h-screen pt-32 pb-20">
       <div className="max-w-[1200px] mx-auto px-[6%]">
         {/* Header */}
@@ -90,13 +104,16 @@ export default function Portfolio() {
                   {study.image ? (
                     <img
                       src={study.image}
-                      alt={study.name}
+                      alt={`${study.name} - ${study.category} case study`}
                       className="w-full h-full object-cover object-top group-hover:scale-[1.05] transition-transform duration-500"
+                      width="640"
+                      height="360"
                       loading="lazy"
+                      decoding="async"
                     />
                   ) : (
                     <div className={`w-full h-full flex items-center justify-center ${study.accentBg}`}>
-                      <span className="text-[#71717A] dark:text-[#52525B]">Coming soon</span>
+                      <span className="text-[#52525B] dark:text-[#52525B]">Coming soon</span>
                     </div>
                   )}
                 </div>

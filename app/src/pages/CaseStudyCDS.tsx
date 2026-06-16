@@ -1,11 +1,26 @@
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { ArrowLeft } from 'lucide-react';
 import PageLayout from '../components/PageLayout';
 import BookingForm from '../sections/BookingForm';
+import { SeoHead } from '../hooks/useSeo';
+import { getPageMeta } from '../config/seoConfig';
+import { createArticleSchema } from '../hooks/useJsonLd';
 
 export default function CDSCaseStudy() {
   return (
     <PageLayout>
+      <SeoHead meta={getPageMeta('case-study-cds')} />
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify(createArticleSchema(
+            'CDS Digital Solutions Case Study — Agency Website Redesign',
+            'How we redesigned CDS Digital Solutions website, achieving 99 Lighthouse score, sub-2s load times, and modern design system.',
+            'https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_1200,f_auto,q_auto/v1781498140/CDS_.._f6sumx.png',
+            'https://webcolift.com/case-study/cds-digital'
+          ))}
+        </script>
+      </Helmet>
       <main className="bg-white dark:bg-[#141412] min-h-screen">
       {/* Header */}
       <header className="bg-gradient-to-br from-[#FF6B35]/10 to-[#F7C1AA]/10 dark:from-[#FF6B35]/5 dark:to-[#F7C1AA]/5 pt-32 pb-16 md:pb-24">
@@ -50,8 +65,14 @@ export default function CDSCaseStudy() {
         <div className="mb-16 rounded-2xl overflow-hidden border border-[rgba(0,0,0,0.06)] dark:border-[rgba(255,255,255,0.06)]">
           <img
             src="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto/v1781498140/CDS_.._f6sumx.png"
-            alt="CDS Digital Solutions"
+            alt="CDS Digital Solutions agency website before and after redesign"
             className="w-full h-auto object-cover"
+            width="900"
+            height="506"
+            loading="lazy"
+            decoding="async"
+            srcSet="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_400,f_auto,q_auto/v1781498140/CDS_.._f6sumx.png 400w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto/v1781498140/CDS_.._f6sumx.png 640w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_900,f_auto,q_auto/v1781498140/CDS_.._f6sumx.png 900w"
+            sizes="(max-width: 640px) 100vw, (max-width: 900px) 640px, 900px"
           />
         </div>
 

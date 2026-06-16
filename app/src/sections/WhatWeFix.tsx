@@ -60,15 +60,23 @@ export default function WhatWeFix() {
               ref={videoRef}
               className="w-full h-auto rounded-2xl shadow-xl"
               style={{ objectFit: 'cover' }}
-              preload="auto"
+              preload="metadata"
               muted
               playsInline
               loop
+              aria-label="Short motion preview of a website performance improvement workflow"
               poster="https://res.cloudinary.com/dvqdk3dqt/_applet_/video_service/elements/upload/V2ViQ29saWZ0X3ZpZGVvX2l2eHRkcQ==/poster?tx=c_limit,w_600&_s=vp"
             >
               <source
                 src="https://res.cloudinary.com/dvqdk3dqt/video/upload/f_auto:video,q_auto/WebColift_video_ivxtdq?_s=vp"
                 type="video/mp4"
+              />
+              <track
+                kind="captions"
+                srcLang="en"
+                label="English"
+                src="/captions/what-we-fix.vtt"
+                default
               />
             </video>
           </div>

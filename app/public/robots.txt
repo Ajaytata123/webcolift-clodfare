@@ -1,0 +1,12 @@
+# robots.txt for webColift
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /*.json$
+Disallow: /.well-known/
+
+# Crawl delay to avoid overloading server
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://webcolift.com/sitemap.xml

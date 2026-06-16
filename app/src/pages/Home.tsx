@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import Navigation from '../sections/Navigation';
 import Hero from '../sections/Hero';
 import TrustBanner from '../sections/TrustBanner';
@@ -12,6 +13,9 @@ import FAQ from '../sections/FAQ';
 import Footer from '../sections/Footer';
 import FloatingBooking from '../components/FloatingBooking';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { getPageMeta } from '../config/seoConfig';
+import { SeoHead } from '../hooks/useSeo';
+import { organizationSchema, localBusinessSchema } from '../hooks/useJsonLd';
 
 export default function Home() {
   const [isDark, setIsDark] = useState(false);
@@ -48,6 +52,15 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-[#F4F4F5] dark:bg-[#0C0C0B]">
+      <SeoHead meta={getPageMeta('home')} />
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify(organizationSchema)}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify(localBusinessSchema)}
+        </script>
+      </Helmet>
       <Navigation isDark={isDark} toggleTheme={toggleTheme} />
       <Hero />
       <TrustBanner />

@@ -1,11 +1,26 @@
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { ArrowLeft } from 'lucide-react';
 import PageLayout from '../components/PageLayout';
 import BookingForm from '../sections/BookingForm';
+import { SeoHead } from '../hooks/useSeo';
+import { getPageMeta } from '../config/seoConfig';
+import { createArticleSchema } from '../hooks/useJsonLd';
 
 export default function RajannaCaseStudy() {
   return (
     <PageLayout>
+      <SeoHead meta={getPageMeta('case-study-rajanna')} />
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify(createArticleSchema(
+            'Rajanna Agri Farms Case Study — Local SEO & Website Build',
+            'Built agricultural website from scratch with rustic design and local SEO optimization.',
+            'https://webcolift.com/images/Logo-webcolift.png',
+            'https://webcolift.com/case-study/rajanna-agri'
+          ))}
+        </script>
+      </Helmet>
       <main className="bg-white dark:bg-[#141412] min-h-screen">
       {/* Header */}
       <header className="bg-gradient-to-br from-[#D97706]/10 to-[#FCD34D]/10 dark:from-[#D97706]/5 dark:to-[#FCD34D]/5 pt-32 pb-16 md:pb-24">
@@ -50,8 +65,14 @@ export default function RajannaCaseStudy() {
         <div className="mb-16 rounded-2xl overflow-hidden border border-[rgba(0,0,0,0.06)] dark:border-[rgba(255,255,255,0.06)]">
           <img
             src="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto/v1781498139/Rajjana_web_i2oaft.png"
-            alt="Rajanna Agri Farms"
+            alt="Rajanna Agri Farms dairy farm website design and local SEO"
             className="w-full h-auto object-cover"
+            width="900"
+            height="506"
+            loading="lazy"
+            decoding="async"
+            srcSet="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_400,f_auto,q_auto/v1781498139/Rajjana_web_i2oaft.png 400w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto/v1781498139/Rajjana_web_i2oaft.png 640w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_900,f_auto,q_auto/v1781498139/Rajjana_web_i2oaft.png 900w"
+            sizes="(max-width: 640px) 100vw, (max-width: 900px) 640px, 900px"
           />
         </div>
 

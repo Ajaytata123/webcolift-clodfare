@@ -42,7 +42,7 @@ export default function Testimonials() {
                 <p className="text-sm font-semibold text-[#18181B] dark:text-[#FAFAFA]">
                   {t.name}
                 </p>
-                <p className="text-[13px] text-[#71717A]">{t.company}</p>
+                <p className="text-[13px] text-[#52525B] dark:text-[#A1A1AA]">{t.company}</p>
               </div>
             </div>
           ))}

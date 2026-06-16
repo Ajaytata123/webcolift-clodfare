@@ -1,6 +1,6 @@
 const tickerItems = [
   'Core Web Vitals Certified',
-  '60 → 99 PageSpeed',
+  '60 -> 99 PageSpeed',
   'Speed Optimization',
   'Lazy Image Loading',
   'Mobile-First Builds',
@@ -16,7 +16,6 @@ const tickerItems = [
 export default function TrustBanner() {
   return (
     <section className="bg-[#1A1A1A] py-6 overflow-hidden">
-      {/* Row 1 - Marquee */}
       <div className="relative flex overflow-hidden mb-3">
         <div className="animate-marquee flex whitespace-nowrap">
           {[...tickerItems, ...tickerItems].map((item, i) => (
@@ -24,7 +23,7 @@ export default function TrustBanner() {
               <span className="text-[13px] font-medium text-white/90 tracking-wide">
                 {item}
               </span>
-              <span className="ml-4 text-white/30">·</span>
+              <span className="ml-4 text-white/50">|</span>
             </span>
           ))}
         </div>
@@ -34,22 +33,21 @@ export default function TrustBanner() {
               <span className="text-[13px] font-medium text-white/90 tracking-wide">
                 {item}
               </span>
-              <span className="ml-4 text-white/30">·</span>
+              <span className="ml-4 text-white/50">|</span>
             </span>
           ))}
         </div>
       </div>
 
-      {/* Row 2 - Static */}
-      <p className="text-center text-[13px] text-white/50">
+      <p className="text-center text-[13px] text-white/70">
         Trusted by{' '}
-        <span className="text-white/70">CDS Digital Solutions</span>
-        {' · '}
-        <span className="text-white/70">Panakeia Clinical Services</span>
-        {' · '}
-        <span className="text-white/70">Rajanna Agri Farms</span>
-        {' · '}
-        <span className="text-white/70">HomelyRent.in</span>
+        <span className="text-white/80">CDS Digital Solutions</span>
+        {' | '}
+        <span className="text-white/80">Panakeia Clinical Services</span>
+        {' | '}
+        <span className="text-white/80">Rajanna Agri Farms</span>
+        {' | '}
+        <span className="text-white/80">HomelyRent.in</span>
       </p>
     </section>
   );

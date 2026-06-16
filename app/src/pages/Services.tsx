@@ -1,6 +1,10 @@
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Zap, Layout as LayoutIcon, BarChart3, Globe, Shield, Settings, FileSearch, Image, Code2, Headphones, TrendingUp } from 'lucide-react';
 import PageLayout from '../components/PageLayout';
+import { SeoHead } from '../hooks/useSeo';
+import { getPageMeta } from '../config/seoConfig';
+import { createWebPageSchema } from '../hooks/useJsonLd';
 
 const serviceCategories = [
   {
@@ -92,12 +96,22 @@ const serviceCategories = [
 export default function Services() {
   return (
     <PageLayout>
+      <SeoHead meta={getPageMeta('services')} />
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify(createWebPageSchema(
+            'Services — Website Optimization & Web Design | webColift',
+            'Performance audits, Core Web Vitals optimization, image compression, custom web design, and CMS integration.',
+            'https://webcolift.com/services'
+          ))}
+        </script>
+      </Helmet>
       {/* Hero */}
       <section className="bg-[#F4F4F5] dark:bg-[#0C0C0B] pt-28 pb-20">
         <div className="max-w-[1200px] mx-auto px-[6%]">
           <div className="reveal">
             <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-[#71717A] bg-white dark:bg-[#1A1A1A] mb-8">
-              <span className="text-[11px] font-semibold text-[#71717A] tracking-[0.08em] uppercase">
+              <span className="text-[11px] font-semibold text-[#52525B] dark:text-[#A1A1AA] tracking-[0.08em] uppercase">
                 What we do
               </span>
             </div>

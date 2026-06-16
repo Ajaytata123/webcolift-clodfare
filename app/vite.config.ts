@@ -1,26 +1,21 @@
 import path from "path"
 import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
-import { inspectAttr } from 'kimi-plugin-inspect-react'
-import compression from 'vite-plugin-compression'
 
 // https://vite.dev/config/
 export default defineConfig({
   base: '/',
   plugins: [
-    inspectAttr(),
     react(),
-    compression({
-      algorithm: 'brotli',
-      threshold: 10240,
-    }),
-    compression({
-      algorithm: 'gzip',
-      threshold: 10240,
-    }),
   ],
   server: {
     port: 3001,
+    strictPort: false,
+    hmr: {
+      protocol: 'ws',
+      host: 'localhost',
+      port: 3001,
+    },
     headers: {
       'Cache-Control': 'public, max-age=3600',
       'X-Content-Type-Options': 'nosniff',
@@ -36,7 +31,7 @@ export default defineConfig({
   },
   build: {
     target: 'esnext',
-    minify: 'terser',
+    minify: 'esbuild',
     cssCodeSplit: true,
     rollupOptions: {
       output: {
@@ -47,7 +42,8 @@ export default defineConfig({
         entryFileNames: 'js/[name].[hash].js',
         chunkFileNames: 'js/[name].[hash].js',
         assetFileNames: (assetInfo) => {
-          const info = assetInfo.name.split('.');
+          const name = assetInfo.name || '';
+          const info = name.split('.');
           const ext = info[info.length - 1];
           if (/png|jpe?g|gif|svg/.test(ext)) {
             return `images/[name].[hash][extname]`;
@@ -58,12 +54,6 @@ export default defineConfig({
           }
           return `[name].[hash][extname]`;
         },
-      },
-    },
-    terserOptions: {
-      compress: {
-        drop_console: true,
-        drop_debugger: true,
       },
     },
   },

@@ -1,11 +1,26 @@
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { ArrowLeft } from 'lucide-react';
 import PageLayout from '../components/PageLayout';
 import BookingForm from '../sections/BookingForm';
+import { SeoHead } from '../hooks/useSeo';
+import { getPageMeta } from '../config/seoConfig';
+import { createArticleSchema } from '../hooks/useJsonLd';
 
 export default function PanakeiaCaseStudy() {
   return (
     <PageLayout>
+      <SeoHead meta={getPageMeta('case-study-panakeia')} />
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify(createArticleSchema(
+            'Panakeia Healthcare Platform Case Study — WCAG Accessibility',
+            'Healthcare platform audit achieving WCAG AA compliance, 100% mobile ready, and improved performance.',
+            'https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_1200,f_auto,q_auto/v1781498140/Panakeia.web_vhgy2f.png',
+            'https://webcolift.com/case-study/panakeia'
+          ))}
+        </script>
+      </Helmet>
       <main className="bg-white dark:bg-[#141412] min-h-screen">
       {/* Header */}
       <header className="bg-gradient-to-br from-[#10B981]/10 to-[#6EE7B7]/10 dark:from-[#10B981]/5 dark:to-[#6EE7B7]/5 pt-32 pb-16 md:pb-24">
@@ -50,8 +65,14 @@ export default function PanakeiaCaseStudy() {
         <div className="mb-16 rounded-2xl overflow-hidden border border-[rgba(0,0,0,0.06)] dark:border-[rgba(255,255,255,0.06)]">
           <img
             src="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto/v1781498140/Panakeia.web_vhgy2f.png"
-            alt="Panakeia Clinical Services"
+            alt="Panakeia Clinical Services healthcare platform accessibility redesign"
             className="w-full h-auto object-cover"
+            width="900"
+            height="506"
+            loading="lazy"
+            decoding="async"
+            srcSet="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_400,f_auto,q_auto/v1781498140/Panakeia.web_vhgy2f.png 400w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto/v1781498140/Panakeia.web_vhgy2f.png 640w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_900,f_auto,q_auto/v1781498140/Panakeia.web_vhgy2f.png 900w"
+            sizes="(max-width: 640px) 100vw, (max-width: 900px) 640px, 900px"
           />
         </div>
 

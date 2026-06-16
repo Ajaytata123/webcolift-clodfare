@@ -40,6 +40,8 @@ export default function FloatingBooking() {
           src="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_128,f_auto,q_auto/v1781498136/Ajay_Founder._bf1bs9.jpg"
           alt="Ajay - Founder"
           className="w-8 h-8 lg:w-10 lg:h-10 rounded-full object-cover flex-shrink-0 ring-1.5 ring-[#F7C1AA]"
+          width="40"
+          height="40"
           loading="lazy"
           decoding="async"
         />

@@ -46,6 +46,8 @@ export default function BookingForm() {
                 <img
                   alt="Ajay - Founder"
                   className="w-20 h-20 rounded-xl object-cover flex-shrink-0"
+                  width="80"
+                  height="80"
                   loading="lazy"
                   decoding="async"
                   src="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_256,f_auto,q_auto/v1781498136/Ajay_Founder._bf1bs9.jpg"
@@ -55,7 +57,7 @@ export default function BookingForm() {
               </div>
               <div className="flex flex-col gap-1">
                 <p className="text-[15px] font-semibold text-[#18181B] dark:text-[#FAFAFA]">Ajay</p>
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#71717A] dark:text-[#A1A1AA] mb-1">Founder</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#52525B] dark:text-[#A1A1AA] mb-1">Founder</p>
                 <a
                   href="mailto:hi@webcolift.com"
                   className="inline-flex items-center gap-2 text-[13px] font-medium text-[#18181B] dark:text-[#FAFAFA] hover:text-[#F7C1AA] dark:hover:text-[#F7C1AA] transition-colors duration-300 w-fit"

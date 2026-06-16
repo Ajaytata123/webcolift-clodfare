@@ -1,6 +1,10 @@
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Target, Heart, Eye, Users, TrendingUp, MapPin, Mail } from 'lucide-react';
 import PageLayout from '../components/PageLayout';
+import { SeoHead } from '../hooks/useSeo';
+import { getPageMeta } from '../config/seoConfig';
+import { createWebPageSchema } from '../hooks/useJsonLd';
 
 const values = [
   {
@@ -39,12 +43,22 @@ const stats = [
 export default function About() {
   return (
     <PageLayout>
+      <SeoHead meta={getPageMeta('about')} />
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify(createWebPageSchema(
+            'About webColift — Web Performance Experts',
+            'Learn about our mission to help businesses recover lost revenue through website optimization.',
+            'https://webcolift.com/about'
+          ))}
+        </script>
+      </Helmet>
       {/* Hero */}
       <section className="bg-[#F4F4F5] dark:bg-[#0C0C0B] pt-28 pb-20">
         <div className="max-w-[1200px] mx-auto px-[6%]">
           <div className="reveal">
             <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-[#71717A] bg-white dark:bg-[#1A1A1A] mb-8">
-              <span className="text-[11px] font-semibold text-[#71717A] tracking-[0.08em] uppercase">
+              <span className="text-[11px] font-semibold text-[#52525B] dark:text-[#A1A1AA] tracking-[0.08em] uppercase">
                 Who we are
               </span>
             </div>
@@ -89,7 +103,7 @@ export default function About() {
                       <p className="font-serif-display text-[32px] lg:text-[40px] font-normal text-[#18181B] dark:text-[#FAFAFA] leading-none mb-2">
                         {stat.number}
                       </p>
-                      <p className="text-sm text-[#71717A]">{stat.label}</p>
+                      <p className="text-sm text-[#52525B] dark:text-[#A1A1AA]">{stat.label}</p>
                     </div>
                   ))}
                 </div>
@@ -222,7 +236,7 @@ export default function About() {
               <p className="text-[15px] text-[#3F3F46] dark:text-[#A1A1AA]">
                 Hyderabad, Telangana, India
               </p>
-              <p className="text-sm text-[#71717A] mt-1">
+              <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] mt-1">
                 Serving clients worldwide
               </p>
             </div>
@@ -239,7 +253,7 @@ export default function About() {
               >
                 hi@webcolift.com
               </a>
-              <p className="text-sm text-[#71717A] mt-1">
+              <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] mt-1">
                 We reply within 24 hours
               </p>
             </div>
@@ -253,7 +267,7 @@ export default function About() {
               <p className="text-[15px] text-[#3F3F46] dark:text-[#A1A1AA]">
                 Free audit in 48 hours
               </p>
-              <p className="text-sm text-[#71717A] mt-1">
+              <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] mt-1">
                 Project kickoff within one week
               </p>
             </div>

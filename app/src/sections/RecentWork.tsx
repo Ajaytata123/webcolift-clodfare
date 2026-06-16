@@ -1,6 +1,6 @@
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
 import useEmblaCarousel from 'embla-carousel-react';
 
 const projects = [
@@ -90,13 +90,17 @@ export default function RecentWork() {
                     src={project.image}
                     alt={project.name}
                     className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                    width="640"
+                    height="360"
                     loading="lazy"
                     decoding="async"
+                    srcSet={`${project.image.replace('w_640', 'w_320')} 320w, ${project.image} 640w, ${project.image.replace('w_640', 'w_960')} 960w`}
+                    sizes="(max-width: 640px) 100vw, 640px"
                   />
                 </div>
               ) : (
                 <div className="relative w-full h-[180px] rounded-xl overflow-hidden mb-5 bg-gradient-to-br from-[#F7E1D8] to-[#F4F4F5] dark:from-[#1A1A18] dark:to-[#0C0C0B] flex items-center justify-center">
-                  <span className="text-[#71717A] dark:text-[#52525B] text-sm font-medium">Coming soon</span>
+                  <span className="text-[#52525B] dark:text-[#52525B] text-sm font-medium">Coming soon</span>
                 </div>
               )}
 
@@ -110,7 +114,7 @@ export default function RecentWork() {
                 </span>
               </div>
 
-              <p className="text-sm text-[#71717A] dark:text-[#71717A] mb-3">
+              <p className="text-sm text-[#52525B] dark:text-[#71717A] mb-3">
                 {project.description}
               </p>
 
@@ -143,13 +147,17 @@ export default function RecentWork() {
                         src={project.image}
                         alt={project.name}
                         className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                        width="640"
+                        height="360"
                         loading="lazy"
                         decoding="async"
+                        srcSet={`${project.image.replace('w_640', 'w_320')} 320w, ${project.image} 640w`}
+                        sizes="90vw"
                       />
                     </div>
                   ) : (
                     <div className="relative w-full h-[140px] rounded-xl overflow-hidden mb-4 bg-gradient-to-br from-[#F7E1D8] to-[#F4F4F5] dark:from-[#1A1A18] dark:to-[#0C0C0B] flex items-center justify-center">
-                      <span className="text-[#71717A] dark:text-[#52525B] text-xs font-medium">Coming soon</span>
+                      <span className="text-[#52525B] dark:text-[#52525B] text-xs font-medium">Coming soon</span>
                     </div>
                   )}
 
@@ -163,7 +171,7 @@ export default function RecentWork() {
                     </span>
                   </div>
 
-                  <p className="text-xs text-[#71717A] dark:text-[#71717A] mb-2 line-clamp-1">
+                  <p className="text-xs text-[#52525B] dark:text-[#71717A] mb-2 line-clamp-1">
                     {project.description}
                   </p>
 
@@ -185,9 +193,10 @@ export default function RecentWork() {
             <button
               onClick={scrollPrev}
               disabled={!canScrollPrev}
+              aria-label="Previous project"
               className="flex items-center justify-center w-10 h-10 rounded-full border border-[#E4E4E7] dark:border-[#27272A] hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
-              <ChevronLeft className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" />
+              <ChevronLeft className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" aria-hidden="true" />
             </button>
             <div className="flex gap-1">
               {projects.map((_, index) => (
@@ -200,10 +209,12 @@ export default function RecentWork() {
             <button
               onClick={scrollNext}
               disabled={!canScrollNext}
+              aria-label="Next project"
               className="flex items-center justify-center w-10 h-10 rounded-full border border-[#E4E4E7] dark:border-[#27272A] hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
-              <ChevronRight className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" />
+              <ChevronRight className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" aria-hidden="true" />
             </button>
+
           </div>
         </div>
       </div>
