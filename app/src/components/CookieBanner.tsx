@@ -1,17 +1,51 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import type { RefObject } from 'react';
 
 const COOKIE_KEY = 'webcolift-cookie-consent';
 
-export default function CookieBanner() {
+interface CookieBannerProps {
+  triggerRef?: RefObject<HTMLDivElement | null>;
+  autoDismissMs?: number;
+}
+
+export default function CookieBanner({ triggerRef, autoDismissMs = 10000 }: CookieBannerProps) {
   const [visible, setVisible] = useState(false);
+  const dismissedRef = useRef(false);
 
   useEffect(() => {
     const saved = localStorage.getItem(COOKIE_KEY);
-    setVisible(saved !== 'accepted' && saved !== 'essential');
-  }, []);
+    if (saved === 'accepted' || saved === 'essential') return;
+
+    if (!triggerRef?.current) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (dismissedRef.current) return;
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(triggerRef.current);
+
+    return () => observer.disconnect();
+  }, [triggerRef]);
+
+  useEffect(() => {
+    if (!visible) return;
+    const timer = window.setTimeout(() => {
+      dismissedRef.current = true;
+      setVisible(false);
+    }, autoDismissMs);
+    return () => window.clearTimeout(timer);
+  }, [visible, autoDismissMs]);
 
   const setConsent = (value: 'accepted' | 'essential') => {
+    dismissedRef.current = true;
     localStorage.setItem(COOKIE_KEY, value);
     setVisible(false);
   };
@@ -26,10 +60,10 @@ export default function CookieBanner() {
             <p className="text-sm font-semibold text-[#18181B] dark:text-[#FAFAFA] mb-1">
               We use cookies to keep the site fast and useful.
             </p>
-            <p className="text-[13px] leading-6 text-[#52525B] dark:text-[#A1A1AA]">
-              Essential cookies help the site function. Analytics cookies help us improve pages and measure performance.
+              <p className="text-[13px] leading-6 text-[#52525B] dark:text-[#A1A1AA]">
+                Essential cookies help the site function. Analytics cookies help us improve pages and measure performance.
               <Link to="/cookies" className="ml-1 underline underline-offset-2 hover:text-[#18181B] dark:hover:text-[#FAFAFA]">
-                Learn more
+                Cookie policy
               </Link>
             </p>
           </div>

@@ -21,7 +21,7 @@ export default function RajannaCaseStudy() {
           ))}
         </script>
       </Helmet>
-      <main className="bg-white dark:bg-[#141412] min-h-screen">
+      <div className="bg-white dark:bg-[#141412] min-h-screen">
       {/* Header */}
       <header className="bg-gradient-to-br from-[#D97706]/10 to-[#FCD34D]/10 dark:from-[#D97706]/5 dark:to-[#FCD34D]/5 pt-32 pb-16 md:pb-24">
         <div className="max-w-[900px] mx-auto px-[6%]">
@@ -170,7 +170,7 @@ export default function RajannaCaseStudy() {
         {/* Booking Section */}
         <BookingForm />
       </div>
-    </main>
+    </div>
     </PageLayout>
   );
 }

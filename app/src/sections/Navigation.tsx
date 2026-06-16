@@ -118,8 +118,6 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
 
               {/* Mega Menu Dropdown */}
               <div
-                role="menu"
-                aria-label="Services submenu"
                 className={`absolute top-full left-1/2 -translate-x-1/2 pt-3 transition-all duration-200 z-50 ${
                   megaOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-2 pointer-events-none'
                 }`}
@@ -128,9 +126,9 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
                   <div className="grid grid-cols-4 gap-8">
                     {/* Column 1 */}
                     <div>
-                      <h4 className="text-[11px] font-semibold text-[#71717A] tracking-[0.08em] uppercase mb-4">
+                      <div className="text-[11px] font-semibold text-[#71717A] tracking-[0.08em] uppercase mb-4">
                         {servicesMenu.col1.title}
-                      </h4>
+                      </div>
                       <ul className="space-y-3">
                         {servicesMenu.col1.items.map((item) => (
                           <li key={item.label}>
@@ -145,9 +143,9 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
 
                     {/* Column 2 */}
                     <div>
-                      <h4 className="text-[11px] font-semibold text-[#71717A] tracking-[0.08em] uppercase mb-4">
+                      <div className="text-[11px] font-semibold text-[#71717A] tracking-[0.08em] uppercase mb-4">
                         {servicesMenu.col2.title}
-                      </h4>
+                      </div>
                       <ul className="space-y-3">
                         {servicesMenu.col2.items.map((item) => (
                           <li key={item.label}>
@@ -162,9 +160,9 @@ export default function Navigation({ isDark, toggleTheme }: NavigationProps) {
 
                     {/* Column 3 */}
                     <div>
-                      <h4 className="text-[11px] font-semibold text-[#71717A] tracking-[0.08em] uppercase mb-4">
+                      <div className="text-[11px] font-semibold text-[#71717A] tracking-[0.08em] uppercase mb-4">
                         {servicesMenu.col3.title}
-                      </h4>
+                      </div>
                       <ul className="space-y-3">
                         {servicesMenu.col3.items.map((item) => (
                           <li key={item.label}>

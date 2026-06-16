@@ -21,7 +21,7 @@ export default function PanakeiaCaseStudy() {
           ))}
         </script>
       </Helmet>
-      <main className="bg-white dark:bg-[#141412] min-h-screen">
+      <div className="bg-white dark:bg-[#141412] min-h-screen">
       {/* Header */}
       <header className="bg-gradient-to-br from-[#10B981]/10 to-[#6EE7B7]/10 dark:from-[#10B981]/5 dark:to-[#6EE7B7]/5 pt-32 pb-16 md:pb-24">
         <div className="max-w-[900px] mx-auto px-[6%]">
@@ -170,7 +170,7 @@ export default function PanakeiaCaseStudy() {
         {/* Booking Section */}
         <BookingForm />
       </div>
-    </main>
+    </div>
     </PageLayout>
   );
 }

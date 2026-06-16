@@ -43,9 +43,9 @@ export default function PageLayout({ children }: PageLayoutProps) {
   return (
     <div className="min-h-screen bg-[#F4F4F5] dark:bg-[#0C0C0B]">
       <Navigation isDark={isDark} toggleTheme={toggleTheme} />
-      <main>
+      <div>
         {children}
-      </main>
+      </div>
       <Footer />
     </div>
   );

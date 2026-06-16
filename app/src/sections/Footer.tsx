@@ -116,7 +116,7 @@ export default function Footer() {
 
         <div className="pt-8 border-t border-[rgba(255,255,255,0.08)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <p className="text-xs text-[#A1A1AA]">
-            © 2026 webColift. Built for performance.
+            (c) 2026 webColift. Built for performance.
           </p>
           <div className="flex items-center gap-4 text-xs text-[#A1A1AA]">
             <Link to="/privacy-policy" className="hover:text-[#FAFAFA] transition-colors">

@@ -20,9 +20,7 @@ export default function BookingForm() {
     }, 3000);
   };
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
@@ -34,13 +32,11 @@ export default function BookingForm() {
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-          {/* Left Column */}
           <div className="space-y-6">
             <p className="text-[16px] leading-7 text-[#3F3F46] dark:text-[#A1A1AA] max-w-[420px]">
-              Tell me about your goals. I&apos;ll take a look at your site and come back with a real plan — no automated reports, no templates.
+              Tell me about your goals. I&apos;ll take a look at your site and come back with a real plan - no automated reports, no templates.
             </p>
 
-            {/* Founder Card */}
             <div className="flex items-center gap-4 bg-white dark:bg-[#1A1A18] rounded-2xl border border-[rgba(0,0,0,0.06)] dark:border-[rgba(255,255,255,0.06)] p-5 w-fit">
               <div>
                 <img
@@ -68,7 +64,6 @@ export default function BookingForm() {
             </div>
           </div>
 
-          {/* Right Column - Form */}
           <div>
             <div className="bg-gradient-to-br from-[#1A1A1A] to-[#0F0F0F] dark:from-[#18181B] dark:to-[#0F0F0F] rounded-[20px] p-6 lg:p-10 shadow-xl border border-[rgba(255,255,255,0.05)]">
               {submitted ? (
@@ -137,7 +132,7 @@ export default function BookingForm() {
                   </label>
                   <label className="block">
                     <span className="block text-xs font-semibold uppercase tracking-wide text-[#A1A1AA] mb-2">
-                      What's the problem?
+                      What&apos;s the problem?
                     </span>
                     <textarea
                       rows={4}

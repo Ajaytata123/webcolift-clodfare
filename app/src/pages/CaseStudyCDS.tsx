@@ -21,7 +21,7 @@ export default function CDSCaseStudy() {
           ))}
         </script>
       </Helmet>
-      <main className="bg-white dark:bg-[#141412] min-h-screen">
+      <div className="bg-white dark:bg-[#141412] min-h-screen">
       {/* Header */}
       <header className="bg-gradient-to-br from-[#FF6B35]/10 to-[#F7C1AA]/10 dark:from-[#FF6B35]/5 dark:to-[#F7C1AA]/5 pt-32 pb-16 md:pb-24">
         <div className="max-w-[900px] mx-auto px-[6%]">
@@ -170,7 +170,7 @@ export default function CDSCaseStudy() {
         {/* Booking Section */}
         <BookingForm />
       </div>
-    </main>
+    </div>
     </PageLayout>
   );
 }

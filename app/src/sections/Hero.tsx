@@ -14,28 +14,22 @@ export default function Hero() {
   return (
     <section className="relative min-h-screen bg-[#F4F4F5] dark:bg-[#0C0C0B] flex items-center lg:py-16 py-12 overflow-hidden">
       <div className="w-full max-w-[1200px] mx-auto px-[6%] flex flex-col lg:flex-row items-center gap-6 lg:gap-16 pt-6">
-
-        {/* Left Column - Content */}
         <div className="relative z-10 flex-shrink-0 w-full lg:w-[48%] order-1">
-          {/* Eyebrow pill */}
           <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-[#71717A] bg-white dark:bg-[#1A1A1A] mb-8">
             <span className="text-[11px] font-semibold text-[#52525B] dark:text-[#A1A1AA] tracking-[0.08em] uppercase">
               Website CRO &amp; Performance
             </span>
           </div>
 
-          {/* H1 */}
           <h1 className="font-serif-display text-[44px] lg:text-[54px] xl:text-[62px] font-normal leading-[1.05] tracking-[-1px] text-[#18181B] dark:text-[#FAFAFA] mb-6">
             Your site loads slower than your customers wait.
           </h1>
 
-          {/* Body */}
           <p className="text-base leading-7 text-[#3F3F46] dark:text-[#A1A1AA] max-w-[420px] mb-10">
             We audit your website, find exactly where visitors drop off, and implement the fixes.
-            Most clients recover 15–30% more revenue from their existing traffic.
+            Most clients recover 15-30% more revenue from their existing traffic.
           </p>
 
-          {/* CTAs */}
           <div className="flex flex-row items-center gap-2 sm:gap-4 justify-start sm:justify-start flex-wrap sm:flex-nowrap">
             <button
               onClick={scrollToBooking}
@@ -54,9 +48,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right Column - Floating mockup card */}
         <div className="flex lg:flex-1 items-center justify-center w-full lg:w-auto order-2">
-          {/* Mobile version */}
           <div className="relative isolate w-full max-w-[100%] sm:max-w-[360px] block lg:hidden">
             <div className="absolute inset-0 -z-10 rounded-[32px] bg-[radial-gradient(circle_at_50%_30%,rgba(39,99,235,0.14),transparent_60%)] blur-2xl opacity-90" />
 
@@ -70,21 +62,20 @@ export default function Hero() {
                 </div>
               </div>
               <img
-                src="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_1280,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg"
+                src="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg"
                 alt="WebColift PageSpeed results"
                 className="w-full h-auto block max-h-[280px] object-cover"
-                width="1280"
-                height="853"
+                width="640"
+                height="427"
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                srcSet="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 640w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_960,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 960w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_1280,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 1280w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_1600,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 1600w"
-                sizes="(max-width: 640px) 100vw, (max-width: 960px) 640px, 1280px"
+                srcSet="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_360,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 360w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_480,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 480w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 640w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_800,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 800w"
+                sizes="(max-width: 640px) 100vw, 360px"
               />
             </div>
           </div>
 
-          {/* Desktop version */}
           <div className="relative isolate hidden lg:block w-full max-w-[560px]">
             <div className="absolute inset-0 -z-10 rounded-[36px] bg-[radial-gradient(circle_at_50%_30%,rgba(39,99,235,0.12),transparent_62%)] blur-2xl opacity-90" />
             <div className="relative rounded-[28px] overflow-hidden shadow-[0_36px_90px_rgba(0,0,0,0.20)] border border-white/70 dark:border-white/10 bg-white">
@@ -97,21 +88,20 @@ export default function Hero() {
                 </div>
               </div>
               <img
-                src="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_1600,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg"
+                src="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg"
                 alt="WebColift PageSpeed results"
                 className="w-full h-auto block object-cover"
-                width="1600"
-                height="1067"
+                width="640"
+                height="427"
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                srcSet="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_960,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 960w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_1280,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 1280w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_1600,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 1600w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_1920,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 1920w"
-                sizes="(max-width: 640px) 100vw, (max-width: 960px) 640px, 560px"
+                srcSet="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_360,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 360w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_480,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 480w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 640w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_800,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 800w"
+                sizes="(max-width: 640px) 100vw, 560px"
               />
             </div>
           </div>
         </div>
-
       </div>
     </section>
   );

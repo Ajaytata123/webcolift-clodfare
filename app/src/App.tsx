@@ -1,7 +1,6 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { SkipLink } from './components/SkipLink';
-import CookieBanner from './components/CookieBanner';
 
 const Home = lazy(() => import('./pages/Home'));
 const About = lazy(() => import('./pages/About'));
@@ -44,8 +43,7 @@ export default function App() {
     <>
       <SkipLink />
       <ScrollToHash />
-      <CookieBanner />
-      <div id="main-content">
+      <main id="main-content">
         <Suspense fallback={<LoadingFallback />}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -63,7 +61,7 @@ export default function App() {
             <Route path="*" element={<h1>404 - Page Not Found</h1>} />
           </Routes>
         </Suspense>
-      </div>
+      </main>
     </>
   )
 }

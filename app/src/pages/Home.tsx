@@ -12,13 +12,16 @@ import BookingForm from '../sections/BookingForm';
 import FAQ from '../sections/FAQ';
 import Footer from '../sections/Footer';
 import FloatingBooking from '../components/FloatingBooking';
+import CookieBanner from '../components/CookieBanner';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { getPageMeta } from '../config/seoConfig';
 import { SeoHead } from '../hooks/useSeo';
 import { organizationSchema, localBusinessSchema } from '../hooks/useJsonLd';
+import { useRef } from 'react';
 
 export default function Home() {
   const [isDark, setIsDark] = useState(false);
+  const cookieTriggerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const saved = localStorage.getItem('webcolift-theme');
@@ -71,7 +74,9 @@ export default function Home() {
       <Pricing />
       <BookingForm />
       <FAQ />
+      <div ref={cookieTriggerRef} className="h-1" aria-hidden="true" />
       <Footer />
+      <CookieBanner triggerRef={cookieTriggerRef} autoDismissMs={12000} />
       <FloatingBooking />
     </div>
   );

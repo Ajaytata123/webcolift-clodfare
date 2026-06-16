@@ -10,12 +10,12 @@ const problems = [
   {
     title: 'Broken checkout flow',
     description:
-      '68% of carts are abandoned — most from unclear buttons and mobile layout problems no one audited.',
+      '68% of carts are abandoned - most from unclear buttons and mobile layout problems no one audited.',
   },
   {
     title: 'No conversion signals',
     description:
-      'Traffic without trust converts at under 1%. The right layout and CTAs push that to 3–5% on the same visitors.',
+      'Traffic without trust converts at under 1%. The right layout and CTAs push that to 3-5% on the same visitors.',
   },
 ];
 
@@ -37,11 +37,11 @@ export default function WhatWeFix() {
           }
         });
       },
-      { threshold: 0.5 } // play when 50% visible
+      { threshold: 0.5 }
     );
 
     observer.observe(video);
-    return () => observer.unobserve(video);
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -55,7 +55,6 @@ export default function WhatWeFix() {
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-          {/* Left - Transformation Video */}
           <div className="reveal">
             <div className="lg:hidden">
               {!mobilePlay ? (
@@ -77,7 +76,13 @@ export default function WhatWeFix() {
                   <div className="absolute inset-0 bg-black/20" />
                   <span className="absolute inset-0 flex items-center justify-center">
                     <span className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/90 text-[#18181B] shadow-lg">
-                      ▶
+                      <svg
+                        viewBox="0 0 24 24"
+                        className="w-5 h-5 translate-x-[1px]"
+                        aria-hidden="true"
+                      >
+                        <path d="M8 5l11 7-11 7z" fill="currentColor" />
+                      </svg>
                     </span>
                   </span>
                 </button>
@@ -109,33 +114,32 @@ export default function WhatWeFix() {
             </div>
 
             <div className="hidden lg:block">
-            <video
-              ref={videoRef}
-              className="w-full h-auto rounded-2xl shadow-xl"
-              style={{ objectFit: 'cover' }}
-              preload="metadata"
-              muted
-              playsInline
-              loop
-              aria-label="Short motion preview of a website performance improvement workflow"
-              poster="https://res.cloudinary.com/dvqdk3dqt/_applet_/video_service/elements/upload/V2ViQ29saWZ0X3ZpZGVvX2l2eHRkcQ==/poster?tx=c_limit,w_600&_s=vp"
-            >
-              <source
-                src="https://res.cloudinary.com/dvqdk3dqt/video/upload/f_auto:video,q_auto/WebColift_video_ivxtdq?_s=vp"
-                type="video/mp4"
-              />
-              <track
-                kind="captions"
-                srcLang="en"
-                label="English"
-                src="/captions/what-we-fix.vtt"
-                default
-              />
-            </video>
+              <video
+                ref={videoRef}
+                className="w-full h-auto rounded-2xl shadow-xl"
+                style={{ objectFit: 'cover' }}
+                preload="none"
+                muted
+                playsInline
+                loop
+                aria-label="Short motion preview of a website performance improvement workflow"
+                poster="https://res.cloudinary.com/dvqdk3dqt/_applet_/video_service/elements/upload/V2ViQ29saWZ0X3ZpZGVvX2l2eHRkcQ==/poster?tx=c_limit,w_600&_s=vp"
+              >
+                <source
+                  src="https://res.cloudinary.com/dvqdk3dqt/video/upload/f_auto:video,q_auto/WebColift_video_ivxtdq?_s=vp"
+                  type="video/mp4"
+                />
+                <track
+                  kind="captions"
+                  srcLang="en"
+                  label="English"
+                  src="/captions/what-we-fix.vtt"
+                  default
+                />
+              </video>
             </div>
           </div>
 
-          {/* Right - Problem List */}
           <div className="space-y-8">
             {problems.map((problem, index) => (
               <div key={index} className="flex gap-4 reveal" style={{ transitionDelay: `${index * 100}ms` }}>

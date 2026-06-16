@@ -77,7 +77,7 @@ export default function Portfolio() {
           ))}
         </script>
       </Helmet>
-      <main className="bg-white dark:bg-[#141412] min-h-screen pt-32 pb-20">
+      <div className="bg-white dark:bg-[#141412] min-h-screen pt-32 pb-20">
       <div className="max-w-[1200px] mx-auto px-[6%]">
         {/* Header */}
         <div className="mb-20 reveal">
@@ -154,7 +154,7 @@ export default function Portfolio() {
         {/* Booking Section */}
         <BookingForm />
       </div>
-    </main>
+    </div>
     </PageLayout>
   );
 }

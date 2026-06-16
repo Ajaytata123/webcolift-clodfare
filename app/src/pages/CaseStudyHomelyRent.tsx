@@ -21,7 +21,7 @@ export default function HomelyRentCaseStudy() {
           ))}
         </script>
       </Helmet>
-      <main className="bg-white dark:bg-[#141412] min-h-screen">
+      <div className="bg-white dark:bg-[#141412] min-h-screen">
       {/* Header */}
       <header className="bg-gradient-to-br from-[#3B82F6]/10 to-[#93C5FD]/10 dark:from-[#3B82F6]/5 dark:to-[#93C5FD]/5 pt-32 pb-16 md:pb-24">
         <div className="max-w-[900px] mx-auto px-[6%]">
@@ -175,7 +175,7 @@ export default function HomelyRentCaseStudy() {
         {/* Booking Section */}
         <BookingForm />
       </div>
-    </main>
+    </div>
     </PageLayout>
   );
 }
