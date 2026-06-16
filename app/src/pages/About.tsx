@@ -9,34 +9,34 @@ import { createWebPageSchema } from '../hooks/useJsonLd';
 const values = [
   {
     title: 'Honesty over hype',
-    description: 'We tell you what your site actually needs — not what makes us the most money. If a $300 fix will do the job, we will not sell you a $3000 package.',
+    description: 'We recommend only what moves the needle. If a smaller fix solves the problem, we will say so.',
     icon: Heart,
     color: '#F7C1AA',
   },
   {
     title: 'Data over guesswork',
-    description: 'Every recommendation comes from real numbers. We use tools, not opinions, to decide what to fix and in what order.',
+    description: 'Every recommendation comes from real numbers. We fix what affects speed and conversions first.',
     icon: TrendingUp,
     color: '#A1C6EA',
   },
   {
     title: 'Clarity over complexity',
-    description: 'We explain things in plain English. You should understand what we are doing and why — no technical gatekeeping.',
+    description: 'We explain the work in plain English so you always know what is changing and why.',
     icon: Eye,
     color: '#D4C4B8',
   },
   {
     title: 'Partnership over projects',
-    description: 'We are not a one-and-done agency. Most clients stay with us for years because we treat their site like it is our own.',
+    description: 'We work like part of your team, not a one-off vendor. That keeps the site improving after launch.',
     icon: Users,
     color: '#F7C1AA',
   },
 ];
 
 const stats = [
-  { number: '60 → 99', label: 'Average PageSpeed improvement' },
-  { number: '15–30%', label: 'Revenue recovery for clients' },
-  { number: '4.8s → 1.2s', label: 'Average load time reduction' },
+  { number: '60 -> 99', label: 'Average PageSpeed improvement' },
+  { number: '15-30%', label: 'Revenue recovery for clients' },
+  { number: '4.8s -> 1.2s', label: 'Average load time reduction' },
   { number: '50+', label: 'Sites optimized' },
 ];
 
@@ -47,13 +47,13 @@ export default function About() {
       <Helmet>
         <script type="application/ld+json">
           {JSON.stringify(createWebPageSchema(
-            'About webColift — Web Performance Experts',
-            'Learn about our mission to help businesses recover lost revenue through website optimization.',
+            'About webColift - Web Performance Experts',
+            'Learn about our mission to help businesses recover lost revenue through website optimization and data-driven improvements.',
             'https://webcolift.com/about'
           ))}
         </script>
       </Helmet>
-      {/* Hero */}
+
       <section className="bg-[#F4F4F5] dark:bg-[#0C0C0B] pt-28 pb-20">
         <div className="max-w-[1200px] mx-auto px-[6%]">
           <div className="reveal">
@@ -63,38 +63,35 @@ export default function About() {
               </span>
             </div>
             <h1 className="font-serif-display text-[48px] lg:text-[64px] font-normal leading-[1.05] tracking-[-1px] text-[#18181B] dark:text-[#FAFAFA] mb-6 max-w-[750px]">
-              A small team that cares about one thing: results.
+              A small team focused on faster sites and better results.
             </h1>
             <p className="text-base leading-7 text-[#3F3F46] dark:text-[#A1A1AA] max-w-[560px]">
-              We are not a big agency with layers of account managers. When you work with webColift, you work directly with the people building and optimizing your site.
+              We keep the process lean, direct, and measurable. You work with the people doing the work, and every change has a business reason behind it.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Our Story */}
       <section className="bg-white dark:bg-[#141412] py-20">
         <div className="max-w-[1200px] mx-auto px-[6%]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            {/* Left - Story */}
             <div className="reveal">
               <h2 className="font-serif-display text-[36px] lg:text-[42px] font-normal leading-[1.1] tracking-[-0.5px] text-[#18181B] dark:text-[#FAFAFA] mb-6">
                 Why we started this.
               </h2>
               <div className="space-y-4 text-[15px] leading-7 text-[#3F3F46] dark:text-[#A1A1AA]">
                 <p>
-                  We kept seeing the same story. Businesses spending thousands on beautiful websites that no one could find or that took forever to load. Sites that looked great in a designer's portfolio but failed the moment a real customer visited.
+                  We kept seeing great-looking websites that loaded slowly, confused users, and lost revenue. Design alone was not enough.
                 </p>
                 <p>
-                  The problem was not the design — it was that no one was looking at what actually mattered. Does it load in under 3 seconds? Can someone buy something on their phone without frustration? Does Google even know the site exists?
+                  The real question is simple: does the site load fast, guide people clearly, and help Google understand it?
                 </p>
                 <p>
-                  webColift exists to fix that gap. We combine the technical work of speed optimization with the business thinking of conversion rate optimization. The result: websites that look good AND perform.
+                  webColift exists to fix that gap. We combine speed, CRO, and SEO so the site looks sharp and performs better.
                 </p>
               </div>
             </div>
 
-            {/* Right - Stats */}
             <div className="reveal">
               <div className="bg-[#F4F4F5] dark:bg-[#0C0C0B] rounded-2xl p-8 lg:p-10">
                 <div className="grid grid-cols-2 gap-8">
@@ -113,7 +110,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* How We Think */}
       <section className="bg-[#F4F4F5] dark:bg-[#0C0C0B] py-20">
         <div className="max-w-[1200px] mx-auto px-[6%]">
           <div className="mb-14 reveal">
@@ -121,7 +117,7 @@ export default function About() {
               How we think.
             </h2>
             <p className="text-base text-[#3F3F46] dark:text-[#A1A1AA] max-w-[500px]">
-              Four principles that guide every decision we make.
+              Four simple principles that keep the work focused and useful.
             </p>
           </div>
 
@@ -157,7 +153,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* What Makes Us Different */}
       <section className="bg-[#F7E1D8] dark:bg-[#1A1410] py-20">
         <div className="max-w-[1200px] mx-auto px-[6%]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
@@ -177,7 +172,7 @@ export default function About() {
                   },
                   {
                     title: 'We measure everything',
-                    desc: 'Before we start, we record your current scores. After we finish, we show you the difference. Numbers do not lie.',
+                    desc: 'Before we start, we record your current scores. After we finish, we show you the difference.',
                   },
                   {
                     title: 'We teach as we go',
@@ -201,19 +196,15 @@ export default function About() {
               </div>
             </div>
 
-            {/* Right - Target/Focus Visual */}
             <div className="flex items-center justify-center reveal">
               <div className="relative w-[300px] h-[300px] lg:w-[360px] lg:h-[360px]">
-                {/* Concentric circles */}
                 <div className="absolute inset-0 rounded-full border-2 border-[#D4A088]/20" />
                 <div className="absolute inset-8 rounded-full border-2 border-[#D4A088]/30" />
                 <div className="absolute inset-16 rounded-full border-2 border-[#D4A088]/40" />
                 <div className="absolute inset-24 rounded-full border-2 border-[#D4A088]/50" />
-                {/* Center dot */}
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="w-6 h-6 rounded-full bg-[#D4A088]" />
                 </div>
-                {/* Crosshairs */}
                 <div className="absolute top-1/2 left-0 right-0 h-px bg-[#D4A088]/20" />
                 <div className="absolute left-1/2 top-0 bottom-0 w-px bg-[#D4A088]/20" />
               </div>
@@ -222,7 +213,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* Location */}
       <section className="bg-white dark:bg-[#141412] py-20">
         <div className="max-w-[1200px] mx-auto px-[6%]">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 reveal">
@@ -275,14 +265,13 @@ export default function About() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="bg-[#F4F4F5] dark:bg-[#0C0C0B] py-20">
         <div className="max-w-[1200px] mx-auto px-[6%] text-center reveal">
           <h2 className="font-serif-display text-[36px] lg:text-[42px] font-normal leading-[1.1] tracking-[-0.5px] text-[#18181B] dark:text-[#FAFAFA] mb-4">
             Ready to meet your site's potential?
           </h2>
           <p className="text-base text-[#3F3F46] dark:text-[#A1A1AA] mb-8 max-w-[480px] mx-auto">
-            One free audit. Real data. A clear plan. No commitment required.
+            One free audit. Real data. A clear plan. No pressure.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link

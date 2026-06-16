@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 export default function Footer() {
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -24,8 +26,7 @@ export default function Footer() {
             </div>
 
             <p className="text-sm leading-6 text-[#A1A1AA]">
-              Website performance and conversion optimization for businesses that want more from
-              their existing traffic.
+              Website performance and conversion optimization for businesses that want more from their existing traffic.
             </p>
           </div>
 
@@ -113,14 +114,21 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-[rgba(255,255,255,0.08)] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="pt-8 border-t border-[rgba(255,255,255,0.08)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <p className="text-xs text-[#A1A1AA]">
-            Copyright (c) 2026 webColift ·{' '}
-            <span className="hover:text-[#FAFAFA] transition-colors cursor-pointer">
-              Privacy Policy
-            </span>{' '}
-            · Built for performance
+            © 2026 webColift. Built for performance.
           </p>
+          <div className="flex items-center gap-4 text-xs text-[#A1A1AA]">
+            <Link to="/privacy-policy" className="hover:text-[#FAFAFA] transition-colors">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="hover:text-[#FAFAFA] transition-colors">
+              Terms
+            </Link>
+            <Link to="/cookies" className="hover:text-[#FAFAFA] transition-colors">
+              Cookies
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

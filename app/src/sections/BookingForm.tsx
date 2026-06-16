@@ -81,49 +81,73 @@ export default function BookingForm() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  <input
-                    placeholder="Name"
-                    required
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="w-full bg-transparent border-b-2 border-[rgba(255,255,255,0.15)] text-[#FAFAFA] text-[15px] py-3 px-0 placeholder:text-[#71717A] focus:outline-none focus:border-b-2 focus:border-[#F7C1AA] transition-colors duration-300"
-                  />
-                  <input
-                    placeholder="Company Name"
-                    type="text"
-                    name="company"
-                    value={formData.company}
-                    onChange={handleChange}
-                    className="w-full bg-transparent border-b-2 border-[rgba(255,255,255,0.15)] text-[#FAFAFA] text-[15px] py-3 px-0 placeholder:text-[#71717A] focus:outline-none focus:border-b-2 focus:border-[#F7C1AA] transition-colors duration-300"
-                  />
-                  <input
-                    placeholder="Email"
-                    required
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="w-full bg-transparent border-b-2 border-[rgba(255,255,255,0.15)] text-[#FAFAFA] text-[15px] py-3 px-0 placeholder:text-[#71717A] focus:outline-none focus:border-b-2 focus:border-[#F7C1AA] transition-colors duration-300"
-                  />
-                  <input
-                    placeholder="Website URL"
-                    type="url"
-                    name="website"
-                    value={formData.website}
-                    onChange={handleChange}
-                    className="w-full bg-transparent border-b-2 border-[rgba(255,255,255,0.15)] text-[#FAFAFA] text-[15px] py-3 px-0 placeholder:text-[#71717A] focus:outline-none focus:border-b-2 focus:border-[#F7C1AA] transition-colors duration-300"
-                  />
-                  <textarea
-                    placeholder="What's the problem?"
-                    rows={4}
-                    required
-                    name="problem"
-                    value={formData.problem}
-                    onChange={handleChange}
-                    className="w-full bg-transparent border-b-2 border-[rgba(255,255,255,0.15)] text-[#FAFAFA] text-[15px] py-3 px-0 placeholder:text-[#71717A] focus:outline-none focus:border-b-2 focus:border-[#F7C1AA] transition-colors duration-300 resize-none"
-                  />
+                  <label className="block">
+                    <span className="block text-xs font-semibold uppercase tracking-wide text-[#A1A1AA] mb-2">
+                      Name
+                    </span>
+                    <input
+                      required
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      autoComplete="name"
+                      className="w-full bg-transparent border-b-2 border-[rgba(255,255,255,0.15)] text-[#FAFAFA] text-[15px] py-3 px-0 placeholder:text-[#71717A] focus:outline-none focus:border-b-2 focus:border-[#F7C1AA] transition-colors duration-300"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="block text-xs font-semibold uppercase tracking-wide text-[#A1A1AA] mb-2">
+                      Company Name
+                    </span>
+                    <input
+                      type="text"
+                      name="company"
+                      value={formData.company}
+                      onChange={handleChange}
+                      autoComplete="organization"
+                      className="w-full bg-transparent border-b-2 border-[rgba(255,255,255,0.15)] text-[#FAFAFA] text-[15px] py-3 px-0 placeholder:text-[#71717A] focus:outline-none focus:border-b-2 focus:border-[#F7C1AA] transition-colors duration-300"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="block text-xs font-semibold uppercase tracking-wide text-[#A1A1AA] mb-2">
+                      Email
+                    </span>
+                    <input
+                      required
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      autoComplete="email"
+                      className="w-full bg-transparent border-b-2 border-[rgba(255,255,255,0.15)] text-[#FAFAFA] text-[15px] py-3 px-0 placeholder:text-[#71717A] focus:outline-none focus:border-b-2 focus:border-[#F7C1AA] transition-colors duration-300"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="block text-xs font-semibold uppercase tracking-wide text-[#A1A1AA] mb-2">
+                      Website URL
+                    </span>
+                    <input
+                      type="url"
+                      name="website"
+                      value={formData.website}
+                      onChange={handleChange}
+                      autoComplete="url"
+                      className="w-full bg-transparent border-b-2 border-[rgba(255,255,255,0.15)] text-[#FAFAFA] text-[15px] py-3 px-0 placeholder:text-[#71717A] focus:outline-none focus:border-b-2 focus:border-[#F7C1AA] transition-colors duration-300"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="block text-xs font-semibold uppercase tracking-wide text-[#A1A1AA] mb-2">
+                      What's the problem?
+                    </span>
+                    <textarea
+                      rows={4}
+                      required
+                      name="problem"
+                      value={formData.problem}
+                      onChange={handleChange}
+                      className="w-full bg-transparent border-b-2 border-[rgba(255,255,255,0.15)] text-[#FAFAFA] text-[15px] py-3 px-0 placeholder:text-[#71717A] focus:outline-none focus:border-b-2 focus:border-[#F7C1AA] transition-colors duration-300 resize-none"
+                    />
+                  </label>
                   <button
                     type="submit"
                     className="w-full bg-[#FAFAFA] text-[#18181B] text-base font-semibold py-4 rounded-[16px] hover:bg-[#F7C1AA] transition-all duration-300 flex items-center justify-center gap-2 mt-8 hover:shadow-xl hover:scale-[1.01]"

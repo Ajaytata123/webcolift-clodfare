@@ -1,11 +1,15 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { SkipLink } from './components/SkipLink';
+import CookieBanner from './components/CookieBanner';
 
 const Home = lazy(() => import('./pages/Home'));
 const About = lazy(() => import('./pages/About'));
 const Services = lazy(() => import('./pages/Services'));
 const Portfolio = lazy(() => import('./pages/Portfolio'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const Terms = lazy(() => import('./pages/Terms'));
+const Cookies = lazy(() => import('./pages/Cookies'));
 const CaseStudyCDS = lazy(() => import('./pages/CaseStudyCDS'));
 const CaseStudyPanakeia = lazy(() => import('./pages/CaseStudyPanakeia'));
 const CaseStudyRajanna = lazy(() => import('./pages/CaseStudyRajanna'));
@@ -40,6 +44,7 @@ export default function App() {
     <>
       <SkipLink />
       <ScrollToHash />
+      <CookieBanner />
       <div id="main-content">
         <Suspense fallback={<LoadingFallback />}>
           <Routes>
@@ -47,6 +52,9 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/portfolio" element={<Portfolio />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/cookies" element={<Cookies />} />
             <Route path="/case-study/cds-digital" element={<CaseStudyCDS />} />
             <Route path="/case-study/panakeia" element={<CaseStudyPanakeia />} />
             <Route path="/case-study/rajanna-agri" element={<CaseStudyRajanna />} />

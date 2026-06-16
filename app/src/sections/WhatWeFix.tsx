@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react';
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 
 const problems = [
   {
@@ -21,6 +21,7 @@ const problems = [
 
 export default function WhatWeFix() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [mobilePlay, setMobilePlay] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -56,6 +57,58 @@ export default function WhatWeFix() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
           {/* Left - Transformation Video */}
           <div className="reveal">
+            <div className="lg:hidden">
+              {!mobilePlay ? (
+                <button
+                  type="button"
+                  onClick={() => setMobilePlay(true)}
+                  className="relative w-full rounded-2xl overflow-hidden shadow-xl border border-[rgba(0,0,0,0.06)] dark:border-[rgba(255,255,255,0.06)] bg-black"
+                  aria-label="Play performance workflow video"
+                >
+                  <img
+                    src="https://res.cloudinary.com/dvqdk3dqt/_applet_/video_service/elements/upload/V2ViQ29saWZ0X3ZpZGVvX2l2eHRkcQ==/poster?tx=c_limit,w_600&_s=vp"
+                    alt="Performance workflow video poster"
+                    className="w-full h-auto block"
+                    width="600"
+                    height="338"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="absolute inset-0 bg-black/20" />
+                  <span className="absolute inset-0 flex items-center justify-center">
+                    <span className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/90 text-[#18181B] shadow-lg">
+                      ▶
+                    </span>
+                  </span>
+                </button>
+              ) : (
+                <video
+                  ref={videoRef}
+                  className="w-full h-auto rounded-2xl shadow-xl"
+                  style={{ objectFit: 'cover' }}
+                  preload="none"
+                  muted
+                  playsInline
+                  loop
+                  aria-label="Short motion preview of a website performance improvement workflow"
+                  poster="https://res.cloudinary.com/dvqdk3dqt/_applet_/video_service/elements/upload/V2ViQ29saWZ0X3ZpZGVvX2l2eHRkcQ==/poster?tx=c_limit,w_600&_s=vp"
+                >
+                  <source
+                    src="https://res.cloudinary.com/dvqdk3dqt/video/upload/f_auto:video,q_auto/WebColift_video_ivxtdq?_s=vp"
+                    type="video/mp4"
+                  />
+                  <track
+                    kind="captions"
+                    srcLang="en"
+                    label="English"
+                    src="/captions/what-we-fix.vtt"
+                    default
+                  />
+                </video>
+              )}
+            </div>
+
+            <div className="hidden lg:block">
             <video
               ref={videoRef}
               className="w-full h-auto rounded-2xl shadow-xl"
@@ -79,6 +132,7 @@ export default function WhatWeFix() {
                 default
               />
             </video>
+            </div>
           </div>
 
           {/* Right - Problem List */}

@@ -57,11 +57,10 @@ export default function Hero() {
         {/* Right Column - Floating mockup card */}
         <div className="flex lg:flex-1 items-center justify-center w-full lg:w-auto order-2">
           {/* Mobile version */}
-          <div className="w-full max-w-[100%] sm:max-w-[300px] block lg:hidden">
-            <div className="relative -inset-2 bg-blue-100 dark:bg-blue-900/20 rounded-3xl blur-2xl opacity-40" />
-            <div className="relative -inset-4 bg-blue-100 dark:bg-blue-900/20 rounded-3xl blur-2xl opacity-40" />
+          <div className="relative isolate w-full max-w-[100%] sm:max-w-[360px] block lg:hidden">
+            <div className="absolute inset-0 -z-10 rounded-[32px] bg-[radial-gradient(circle_at_50%_30%,rgba(39,99,235,0.14),transparent_60%)] blur-2xl opacity-90" />
 
-            <div className="relative rounded-2xl overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.18)] border border-white/60 dark:border-white/10 bg-white">
+            <div className="relative rounded-[28px] overflow-hidden shadow-[0_36px_90px_rgba(0,0,0,0.18)] border border-white/70 dark:border-white/10 bg-white">
               <div className="flex items-center gap-2 px-4 py-3 bg-[#F0F0F0] dark:bg-[#1A1A1A] border-b border-black/10">
                 <div className="w-3 h-3 rounded-full bg-[#FF5F57]" />
                 <div className="w-2 h-2 rounded-full bg-[#FF5F57]" />
@@ -71,23 +70,24 @@ export default function Hero() {
                 </div>
               </div>
               <img
-                src="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto/v1781499474/Webcolift_Hero_image_al7k3j.jpg"
+                src="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_1280,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg"
                 alt="WebColift PageSpeed results"
-                className="w-full h-auto block max-h-[250px] object-cover"
-                width="640"
-                height="427"
+                className="w-full h-auto block max-h-[280px] object-cover"
+                width="1280"
+                height="853"
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                srcSet="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_400,f_auto,q_auto/v1781499474/Webcolift_Hero_image_al7k3j.jpg 400w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto/v1781499474/Webcolift_Hero_image_al7k3j.jpg 640w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_960,f_auto,q_auto/v1781499474/Webcolift_Hero_image_al7k3j.jpg 960w"
-                sizes="(max-width: 640px) 100vw, (max-width: 960px) 640px, 960px"
+                srcSet="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 640w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_960,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 960w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_1280,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 1280w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_1600,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 1600w"
+                sizes="(max-width: 640px) 100vw, (max-width: 960px) 640px, 1280px"
               />
             </div>
           </div>
 
           {/* Desktop version */}
-          <div className="hidden lg:block max-w-[480px]">
-            <div className="relative rounded-2xl overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.18)] border border-white/60 dark:border-white/10 bg-white">
+          <div className="relative isolate hidden lg:block w-full max-w-[560px]">
+            <div className="absolute inset-0 -z-10 rounded-[36px] bg-[radial-gradient(circle_at_50%_30%,rgba(39,99,235,0.12),transparent_62%)] blur-2xl opacity-90" />
+            <div className="relative rounded-[28px] overflow-hidden shadow-[0_36px_90px_rgba(0,0,0,0.20)] border border-white/70 dark:border-white/10 bg-white">
               <div className="flex items-center gap-2 px-4 py-3 bg-[#F0F0F0] dark:bg-[#1A1A1A] border-b border-black/10">
                 <div className="w-3 h-3 rounded-full bg-[#FF5F57]" />
                 <div className="w-3 h-3 rounded-full bg-[#FF5F57]" />
@@ -97,16 +97,16 @@ export default function Hero() {
                 </div>
               </div>
               <img
-                src="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_960,f_auto,q_auto/v1781499474/Webcolift_Hero_image_al7k3j.jpg"
+                src="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_1600,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg"
                 alt="WebColift PageSpeed results"
                 className="w-full h-auto block object-cover"
-                width="960"
-                height="640"
+                width="1600"
+                height="1067"
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                srcSet="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_640,f_auto,q_auto/v1781499474/Webcolift_Hero_image_al7k3j.jpg 640w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_960,f_auto,q_auto/v1781499474/Webcolift_Hero_image_al7k3j.jpg 960w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_1280,f_auto,q_auto/v1781499474/Webcolift_Hero_image_al7k3j.jpg 1280w"
-                sizes="(max-width: 640px) 100vw, (max-width: 960px) 640px, 960px"
+                srcSet="https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_960,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 960w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_1280,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 1280w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_1600,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 1600w, https://res.cloudinary.com/dvqdk3dqt/image/upload/c_limit,w_1920,f_auto,q_auto:best/v1781499474/Webcolift_Hero_image_al7k3j.jpg 1920w"
+                sizes="(max-width: 640px) 100vw, (max-width: 960px) 640px, 560px"
               />
             </div>
           </div>

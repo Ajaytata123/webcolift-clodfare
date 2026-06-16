@@ -9,84 +9,84 @@ import { createWebPageSchema } from '../hooks/useJsonLd';
 const serviceCategories = [
   {
     title: 'Site Repairs',
-    subtitle: 'Fix what is broken and slow',
+    subtitle: 'Fix what is broken and slow.',
     icon: Zap,
     color: '#F7C1AA',
     services: [
       {
         title: 'Performance Audit',
-        description: 'We run your site through professional tools and manual checks. You get a clear report showing exactly what is slowing you down and what to fix first.',
+        description: 'We inspect the site, isolate the bottlenecks, and hand you a simple fix list in priority order.',
         icon: FileSearch,
       },
       {
         title: 'Core Web Vitals Fix',
-        description: 'Google measures three things: how fast your page loads, how stable it is, and how quickly it responds to clicks. We fix all three so your site ranks better.',
+        description: 'We improve the metrics Google cares about most: loading speed, stability, and interaction response.',
         icon: TrendingUp,
       },
       {
         title: 'Image Optimization',
-        description: 'Oversized images are the #1 cause of slow sites. We compress, resize, and convert to modern formats without losing quality.',
+        description: 'We compress, resize, and modernize images without making them look flat or blurry.',
         icon: Image,
       },
       {
         title: 'Cache & Render Fixes',
-        description: 'We remove code that blocks your page from showing, set up proper caching, and make sure repeat visitors get lightning-fast loads.',
+        description: 'We remove render-blockers, improve caching, and make repeat visits feel instant.',
         icon: Settings,
       },
     ],
   },
   {
     title: 'Web Solutions',
-    subtitle: 'Build what you need from scratch',
+    subtitle: 'Build what you need from scratch.',
     icon: LayoutIcon,
     color: '#A1C6EA',
     services: [
       {
         title: 'Custom Web Design',
-        description: 'A new site built specifically for your business. Clean code, fast loading, and designed to turn visitors into customers.',
+        description: 'A custom site built for your business, with clean code, fast loading, and clear calls to action.',
         icon: Code2,
       },
       {
         title: 'CMS Integration',
-        description: 'We connect your site to a content management system — Sanity, Strapi, WordPress, or Contentful — so you can update content without touching code.',
+        description: 'We connect your site to a CMS so your team can update content without touching code.',
         icon: Globe,
       },
       {
         title: 'Analytics Setup',
-        description: 'We install Google Analytics 4 and Microsoft Clarity so you can see where visitors come from, what they click, and where they drop off.',
+        description: 'We install GA4 and Clarity so you can see traffic, clicks, and drop-off points.',
         icon: BarChart3,
       },
       {
         title: 'SEO Structure',
-        description: 'Proper headings, clean URLs, schema markup, and sitemaps that help Google understand and rank your site higher.',
+        description: 'Clean headings, URLs, schema, and sitemaps that help Google understand the page structure.',
         icon: TrendingUp,
       },
     ],
   },
   {
     title: 'Ongoing Support',
-    subtitle: 'Keep your site running smoothly',
+    subtitle: 'Keep your site running smoothly.',
     icon: Headphones,
     color: '#D4C4B8',
     services: [
       {
         title: 'Maintenance Plans',
-        description: 'Regular updates, security patches, backups, and performance checks. Think of it as insurance for your website.',
+        description: 'Regular updates, backups, security checks, and performance reviews keep the site healthy.',
         icon: Shield,
       },
       {
         title: 'Consulting',
-        description: 'Not sure what your site needs? We review your goals, analyze your current setup, and give you a clear roadmap.',
+        description: 'Not sure what to fix first? We review your goals, audit the setup, and give you a clear roadmap.',
         icon: FileSearch,
       },
       {
         title: 'Platform Migration',
-        description: 'Moving from WordPress to a modern stack? Or vice versa? We handle the migration without breaking anything.',
+        description: 'Moving platforms? We handle the migration carefully so nothing important breaks.',
         icon: Globe,
       },
       {
         title: 'Team Training',
-        description: 'We document everything and walk your team through managing the site. No technical knowledge required.',
+        description: 'We document the site and walk your team through it so future edits stay simple.',
         icon: Settings,
       },
     ],
@@ -100,13 +100,13 @@ export default function Services() {
       <Helmet>
         <script type="application/ld+json">
           {JSON.stringify(createWebPageSchema(
-            'Services — Website Optimization & Web Design | webColift',
+            'Services - Website Optimization & Web Design | webColift',
             'Performance audits, Core Web Vitals optimization, image compression, custom web design, and CMS integration.',
             'https://webcolift.com/services'
           ))}
         </script>
       </Helmet>
-      {/* Hero */}
+
       <section className="bg-[#F4F4F5] dark:bg-[#0C0C0B] pt-28 pb-20">
         <div className="max-w-[1200px] mx-auto px-[6%]">
           <div className="reveal">
@@ -119,7 +119,7 @@ export default function Services() {
               Services that make your website work harder.
             </h1>
             <p className="text-base leading-7 text-[#3F3F46] dark:text-[#A1A1AA] max-w-[560px] mb-8">
-              No packages filled with things you do not need. Every service below solves a specific problem. Pick what matters to you, or let us recommend based on a free audit.
+              No filler packages. Every service below solves a specific problem, and we can recommend the right one after a free audit.
             </p>
             <Link
               to="/#booking"
@@ -132,18 +132,12 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Service Categories */}
       {serviceCategories.map((category, ci) => (
         <section
           key={ci}
-          className={`py-20 ${
-            ci % 2 === 0
-              ? 'bg-white dark:bg-[#141412]'
-              : 'bg-[#F4F4F5] dark:bg-[#0C0C0B]'
-          }`}
+          className={`py-20 ${ci % 2 === 0 ? 'bg-white dark:bg-[#141412]' : 'bg-[#F4F4F5] dark:bg-[#0C0C0B]'}`}
         >
           <div className="max-w-[1200px] mx-auto px-[6%]">
-            {/* Category Header */}
             <div className="flex items-center gap-4 mb-4 reveal">
               <div
                 className="w-10 h-10 rounded-xl flex items-center justify-center"
@@ -164,7 +158,6 @@ export default function Services() {
               {category.subtitle}
             </p>
 
-            {/* Service Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {category.services.map((service, si) => (
                 <div
@@ -198,14 +191,13 @@ export default function Services() {
         </section>
       ))}
 
-      {/* CTA Section */}
       <section className="bg-[#F7E1D8] dark:bg-[#1A1410] py-20">
         <div className="max-w-[1200px] mx-auto px-[6%] text-center reveal">
           <h2 className="font-serif-display text-[36px] lg:text-[48px] font-normal leading-[1.05] tracking-[-0.5px] text-[#18181B] dark:text-[#FAFAFA] mb-4">
             Not sure what you need?
           </h2>
           <p className="text-base text-[#3F3F46] dark:text-[#A1A1AA] mb-8 max-w-[480px] mx-auto">
-            Start with a free audit. We will look at your site and tell you exactly what is worth fixing — no pressure, no upsell.
+            Start with a free audit. We will tell you what is worth fixing first, with no pressure to commit.
           </p>
           <Link
             to="/#booking"
